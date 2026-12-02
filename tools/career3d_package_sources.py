@@ -50,7 +50,7 @@ ROOT_FILES = frozenset({
     "游戏内指挥说明.txt",
 })
 TEXT_SUFFIXES = frozenset({
-    ".py", ".cs", ".csproj", ".js", ".cjs", ".css", ".html", ".json",
+    ".py", ".cs", ".csproj", ".js", ".cjs", ".mjs", ".css", ".html", ".json",
     ".md", ".txt", ".svg", ".ps1", ".cmd", ".gd", ".uid", ".tscn",
     ".godot", ".gdshader", ".gdshaderinc", ".cfg", ".toml", ".yml", ".yaml", ".kv3",
 })
@@ -71,6 +71,7 @@ PRIVATE_FILENAMES = frozenset({
     ".career3d-start.json", ".service.lock", "ready.json",
 })
 TOOL_FILES = frozenset({
+    "career3d_decode_models.mjs",
     "build_plugins.ps1", "build_skin_art.py", "build_team_avatars.py",
     "expand_skin_market.py", "verify_market_ui.py", "verify_market_package.py",
     "build_team_logo_avatars.gd", "build_career_brand.gd",
@@ -81,6 +82,7 @@ TOOL_FILES = frozenset({
     "benchmark_save_boundary.py", "verify_backend_restart.py",
     "promote_calibration_pack.py", "repair_cs2_runtime.py", "install_tactical_commands.py",
     "package_improver_local.py",
+    "Update-CareerRuntime.ps1",
 })
 TOOL_TEST_DIRS = ("tools/identity-tests", "tools/avatar-tests", "tools/botbuy-tests", "tools/botbuy-runtime-tests", "tools/bot-aim-schema-tests", "tools/tactical-tests", "tools/tactical-safety-tests", "tools/nade-budget-tests")
 PRIVATE_HOME = re.compile(
@@ -173,6 +175,10 @@ def _walk(root: Path, relative_dir: str, allowed: frozenset[str] | None = None) 
             suffix = path.suffix.casefold()
             if suffix == ".dll":
                 include = rel in DLLS
+            elif rel in {'cs2career/data/appearance_buff.json.gz', 'cs2career/data/appearance_catalog.json.gz', 'cs2career/data/sticker_links.json.gz'}:
+                include = True
+            elif rel.startswith(('cs2career/data/appearance/models/', 'cs2career/data/appearance_models/')) and suffix == '.glb':
+                include = True
             elif allowed is not None:
                 include = suffix in allowed or path.name in SPECIAL_TEXT_NAMES
             else:

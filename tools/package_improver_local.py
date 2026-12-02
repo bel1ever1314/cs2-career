@@ -3,19 +3,18 @@
 Only an explicit empty output directory is written. Never reads saves, installs
 into CS2 or uploads a release. Live native verification remains a separate step.
 """
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 import argparse
 import json
 import shutil
 import sys
-import zipfile
 
 if __package__ in (None, ''):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from cs2career.cs2 import runtime_compat as compat
 from tools.career3d_package_sources import stage_sources
-from tools.package_career3d import freeze_backend, stage_game, archive, launch_cmd, digest, write_json
+from tools.package_career3d import freeze_backend, stage_game, archive, launch_cmd, digest, write_json, seal_source_manifest
 
 
 def main():
@@ -23,6 +22,8 @@ def main():
     parser.add_argument('--assets-package', required=True, type=Path)
     parser.add_argument('--official-runtime', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--version', default='1.7.2-stickers-improver1410-20261129')
+    parser.add_argument('--package-name', default='CS2Career-3D-20261129')
     parser.add_argument('--resume-build', action='store_true', help='Resume this isolated, unlaunched build after staging')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
@@ -31,29 +32,30 @@ def main():
         if not (base / required).is_file():
             raise FileNotFoundError(base / required)
     output.mkdir(parents=True, exist_ok=args.resume_build)
-    version = 'recovered-147-20261025'
+    version = args.version
+    if Path(args.package_name).name != args.package_name or args.package_name in ('.', '..'):
+        raise ValueError('Package name must be a single directory name')
     build = output / 'build'
     source = build / 'source'
     print('Stage recovered source and existing art', flush=True)
     if not args.resume_build:
-        stage_sources(root, source, root / 'work/career3d_redesign/assets', base / 'game/fonts', version=version)
+        report = stage_sources(root, source, version=version, include_external_authoring=False)
+        for area in ('media', 'legal'):
+            shutil.copytree(root / area, source / area)
+        seal_source_manifest(source, report)
     print('Freeze updated backend', flush=True)
     backend = build / 'backend/dist/CareerBackend' if args.resume_build else freeze_backend(source, build / 'backend')
-    package = output / 'CS2Career-Recovered-1.4.7'
+    package = output / args.package_name
     package.mkdir(exist_ok=args.resume_build)
     if (package / 'game/runtime').exists():
         raise ValueError('Cannot resume a package that already contains player runtime data')
     shutil.copytree(backend, package / 'backend', dirs_exist_ok=args.resume_build)
-    for area in ('engine', 'media', 'licenses'):
-        shutil.copytree(base / area, package / area, dirs_exist_ok=args.resume_build)
-    for area in ('Godot', 'Python'):
-        if (base / 'legal' / area).is_dir():
-            shutil.copytree(base / 'legal' / area, package / 'legal' / area, dirs_exist_ok=args.resume_build)
+    shutil.copytree(base / 'engine', package / 'engine', dirs_exist_ok=args.resume_build)
+    for area in ('media', 'legal', 'licenses'):
+        shutil.copytree(source / area, package / area, dirs_exist_ok=args.resume_build)
     shutil.copy2(root / 'LICENSE', package / 'LICENSE')
-    shutil.copy2(root / 'docs/improver147-recovery.txt', package / '恢复与适配说明.txt')
-    for name in ('BotAimImprover', 'BotState', 'NadeSystem'):
-        (package / 'legal' / name).mkdir(parents=True, exist_ok=args.resume_build)
-        shutil.copy2(root / 'vendor' / name / 'LICENSE', package / 'legal' / name / 'LICENSE')
+    shutil.copy2(root / 'docs/improver1410-update.txt', package / '更新与启动说明.txt')
+    shutil.copy2(root / 'docs/3d-sticker-enhancement.zh-CN.txt', package / '贴纸增强版说明.txt')
     print('Import recovered Godot project', flush=True)
     media = json.loads((base / 'game/data/media.json').read_text('utf-8-sig'))
     if not args.resume_build:
@@ -86,15 +88,19 @@ def main():
     (package / '兼容显卡启动.cmd').write_bytes(launch_cmd(bundled=True, compatibility=True).encode('ascii'))
     print('Archive corresponding recovery source and test package', flush=True)
     (package / 'source').mkdir(exist_ok=args.resume_build)
-    archive(source, package / 'source/CS2Career-recovered-source.zip', 'CS2Career-source')
-    report = {'version': version, 'source_baseline': 'e04ad9763074249db20d15a5a323a7e4c9a6b304',
-              'bot_improver': '1.4.7', 'cs2_news_date': '2026-10-22',
+    archive(source, package / 'source/CS2Career-3D-source.zip', 'CS2Career-source')
+    versions = {component['name']: component['version'] for component in manifest['components']}
+    report = {'version': version, 'source_baseline': '7aa58e281b9d2e933a8a7f5aa2b1d4268a2e8944',
+              'source_version': '1.7.2-stickers-20261108',
+              'bot_improver': versions['CS2 Bot Improver'], 'counterstrikesharp': versions['CounterStrikeSharp'],
+              'metamod': versions['Metamod'], 'target_cs2_client': manifest['game_build'],
+              'cs2_news_date': manifest.get('cs2_news_baseline', {}).get('date', ''),
               'compiled_plugins': ['CareerMatch', 'BotBuy', 'BotAimImprover', 'BotState', 'NadeSystem'],
-              'live_cs2_test': False, 'pixel_source_recovered': False,
+              'live_cs2_test': False,
               'save_imported': False, 'remote_server_mode': False, 'github_published': False,
               'runtime_files': len(receipt['files'])}
     write_json(package / 'BUILD_STATUS.json', report)
-    zip_path = output / 'CS2Career-Recovered-1.4.7-local.zip'
+    zip_path = output / (args.package_name + '.zip')
     archive(package, zip_path, package.name)
     write_json(output / 'PACKAGE.json', {**report, 'zip': zip_path.name,
                                       'bytes': zip_path.stat().st_size, 'sha256': digest(zip_path)})

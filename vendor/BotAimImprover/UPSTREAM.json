@@ -1,12 +1,12 @@
 {
   "repository": "https://github.com/ed0ard/CS2-Bullseye-Bot",
-  "version": "2.1.7",
-  "commit": "d796572b6d258b938a9d8db3c5d4c802a46049f7",
-  "local_version": "2.1.7-career1",
+  "version": "2.1.8",
+  "commit": "c5a2e0f402f151336c820b7efc1b895aa087a953",
+  "local_version": "2.1.8-career1",
   "license": "AGPL-3.0",
-  "modified_date": "2026-10-25",
+  "modified_date": "2026-11-29",
   "official_windows_dll_sha256": "ceb90a88fe0137ef15da14d461ec63627c24ddad08a4987f7491e2c827603ad2",
-  "official_bundle_sha256": "2018c8925dc5fced00a5dbde87efa65de4181613f2e0246f4a416349eae36b56",
+  "official_bundle_sha256": "8f6013be680236e47ff984e85ca9f6d06224e9f6cde2a293df7296639028b515",
   "changes_file": "CHANGES.txt",
   "live_cs2_test": false
 }

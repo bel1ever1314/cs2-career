@@ -29,7 +29,7 @@ public partial class NadeSystemPlugin : BasePlugin
     // ═══════════════════════════════════════════════════════════
 
     // * Loads and normalizes grenade records for the active map
-    private void LoadDb()
+    private void LoadDb(string mapName)
     {
         int loaded = 0;
         foreach (var file in Directory.GetFiles(DataDir, "*.json"))
@@ -66,7 +66,7 @@ public partial class NadeSystemPlugin : BasePlugin
         }
         // Pre-filter to current map
         _mapNades = _db
-            .Where(g => string.Equals(g.MapName, Server.MapName, StringComparison.OrdinalIgnoreCase))
+            .Where(g => string.Equals(g.MapName, mapName, StringComparison.OrdinalIgnoreCase))
             .ToList();
         BuildGrenadeIndexes();
         Server.PrintToConsole($"[NadeSystem] Loaded {loaded} grenades from {DataDir}");

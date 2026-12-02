@@ -14,3 +14,11 @@ No new 17-point scan, movement alignment or generic pre-aim feature added.
 Official Windows 1.4.7 ZIP SHA256:
 2018c8925dc5fced00a5dbde87efa65de4181613f2e0246f4a416349eae36b56
 Local compile checked; actual CS2 launch and frame-rate verification pending.
+
+2026-11-08: rebased on Bot Improver 1.4.8 (c5a2e0f402f151336c820b7efc1b895aa087a953).
+Compiled against CounterStrikeSharp.API 1.0.379. Career rules retained.
+All aim memory fields now use the running schema (upstream 2.1.8).
+Live CS2 gameplay has not been revalidated for this build.
+
+2026-11-29: the 1.4.10 Windows archive ships the same upstream plugin DLL.
+Rebuilt the career changes against CounterStrikeSharp.API 1.0.381.

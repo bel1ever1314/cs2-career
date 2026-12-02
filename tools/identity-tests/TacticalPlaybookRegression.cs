@@ -195,6 +195,25 @@ internal static class TacticalPlaybookRegression
         Check(TacticalHoldControls.AuditedAbiForHash(currentDll) == 22, "installed v0.7.0 pinned to ABI22, not ABI20");
         Check(TacticalHoldControls.ValidateAbi(currentDll, 22) == 22, "audited current ABI22 hold exports accepted");
         Check(TacticalHoldControls.ValidateAbi(legacyDll, 20) == 20, "audited legacy ABI20 remains supported");
+        var unversioned = TacticalHoldControls.RequiredExports.Where(name => name != "GetVersion").ToArray();
+        Check(TacticalHoldControls.CompatibleAbi(TacticalHoldControls.Improver148ModuleSha256, null, unversioned) == 22,
+            "exact reviewed 1.4.8 binary supports hold calls without removed version export");
+        Check(TacticalHoldControls.CompatibleAbi(TacticalHoldControls.Improver1410ModuleSha256, null, unversioned) == 22,
+            "1.4.10 controller supplies the reviewed hold and travel exports");
+        bool unknownUnversionedRejected = false;
+        try { TacticalHoldControls.CompatibleAbi(new string('0', 64), null, unversioned); }
+        catch (InvalidDataException) { unknownUnversionedRejected = true; }
+        Check(unknownUnversionedRejected, "an unreviewed versionless binary cannot receive native movement calls");
+        foreach (string missing in unversioned)
+        {
+            foreach (var hash in new[] { TacticalHoldControls.Improver148ModuleSha256, TacticalHoldControls.Improver1410ModuleSha256 })
+            {
+                bool rejected = false;
+                try { TacticalHoldControls.CompatibleAbi(hash, null, unversioned.Where(name => name != missing)); }
+                catch (InvalidDataException) { rejected = true; }
+                Check(rejected, "reviewed controller still requires hold export " + missing);
+            }
+        }
         Check(TacticalHoldControls.CompatibleAbi(new string('0', 64), 22, TacticalHoldControls.RequiredExports) == 22,
             "compatible ABI22 rebuild is not rejected solely by file hash");
         foreach (var abi in new[] { 19, 21, 23, 999 })

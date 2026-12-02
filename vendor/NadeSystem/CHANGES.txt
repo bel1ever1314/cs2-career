@@ -12,3 +12,10 @@ Career patch 1.2.3-career1:
 - Keep upstream enemy-information, grenade-zone, smoke-overlap, native factory
   and decoy utility behavior. No pre-aim or movement-coordination feature added.
 Compiled with CounterStrikeSharp.API 1.0.378. Live CS2 testing pending.
+
+2026-11-08: rebased on Bot Improver 1.4.8 (7605f272d0500a7bad5b6294555485c7721a40da).
+Compiled against CounterStrikeSharp.API 1.0.379. Career rules retained.
+Live CS2 gameplay has not been revalidated for this build.
+
+2026-11-29: the 1.4.10 Windows archive ships the same upstream plugin DLL.
+Rebuilt the career changes against CounterStrikeSharp.API 1.0.381.

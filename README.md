@@ -10,6 +10,8 @@
 
 [下载 1.7.2](https://github.com/bel1ever1314/cs2-career/releases/latest) · [下载 1.6.0 桌面版](https://github.com/bel1ever1314/cs2-career/releases/tag/v1.6.0-hotfix.1) · [更新日志](RELEASE_NOTES.md) · [交流与反馈](https://github.com/bel1ever1314/cs2-career/issues)
 
+**2026-12-01 · 3D 贴纸增强版。** 在俱乐部电脑的饰品市场打开一把武器，可以调整外观、磨损和最多五张贴纸。Windows 版随附人机增强 1.4.10，已更新游戏内选手队标头像交付和 Bot 道具预设。适配基线为 CS2 1.42.0.1（2000950）。
+
 当前版本是 **1.7.2**。这次补上了更完整的饰品市场、消息与赛事竞猜、和俱乐部商量换人，以及清楚的休赛期待办；地图训练也改为日常维持、比赛突破。逐图选择模拟／CS2／RTS、三个年代的开年阵容和自建队标继续保留。原来的桌面版 **1.6.0-hotfix.1** 也保留下载。
 
 **2026-10-15 CS2 2000933 适配：** 更新战术导航与观察方向的版本校验；瞄准补丁通过 schema 查找 `m_pBot`，避免依赖已变化的固定偏移。保留 Bot Improver 1.4.6、首次安装补齐组件和重复开赛准备修复；完整实战仍待验证。详见 [2000933 测试清单](docs/CS2-2000933-测试清单.md)。
@@ -51,7 +53,7 @@
 
 ### 亲自进入 CS2
 
-需要自行安装并登录 Steam 和 CS2。当前完整整合包已附带 Bot Improver 1.4.7 及兼容组件，不需要另外下载人机增强；上游来源见[官方项目](https://github.com/ed0ard/CS2-Bot-Improver)。
+需要自行安装并登录 Steam 和 CS2。当前完整整合包已附带 Bot Improver 1.4.10 及兼容组件，不需要另外下载人机增强；上游来源见[官方项目](https://github.com/ed0ard/CS2-Bot-Improver)。
 
 1. 完全退出 CS2，在手机或电脑的“设置”中确认 Steam 和 CS2 路径。从生涯点击“进入 CS2”时，程序自动离线准备缺少或过旧的随包组件，并保留安装前备份；已就绪的组件不重复安装。
 2. 从职业比赛、本地天梯或自定义对局准备比赛，完成选人与地图 BP 后启动 CS2。
@@ -61,7 +63,7 @@
 
 想查看上游新版时，主动点击“检查 CS2 与人机增强更新”即可。此按钮只查询官方更新；开赛使用随包固定组件，不下载远程新版。游戏内换肤默认关闭，需要时在设置里手动开启。
 
-本版适配 Bot Improver 1.4.7。整合包开赛时自动准备组件；不附带增强的源码构建仍保留手动指定发行包的入口。队友执行自定义战术时，也能响应你的行动无线电：例如守点等待中发出“跟随我”或“撤退”，就会结束旧路线、交给无线电任务；普通报点不打断战术。
+本版适配 Bot Improver 1.4.10。整合包开赛时自动准备组件；不附带增强的源码构建仍保留手动指定发行包的入口。队友执行自定义战术时，也能响应你的行动无线电：例如守点等待中发出“跟随我”或“撤退”，就会结束旧路线、交给无线电任务；普通报点不打断战术。
 
 这套插件用于 **`-insecure` 本地人机对局**。设置中可以一键开启插件或恢复普通 CS2 环境；退出由生涯程序启动的 CS2 后，也会自动恢复。进入官方匹配前，请确认已恢复普通环境并移除 Steam 启动项中的 `-insecure`。
 
@@ -103,6 +105,8 @@ The career now has a 3D world to walk around in. You're a chicken with a dorm ro
 
 [Download 1.7.2](https://github.com/bel1ever1314/cs2-career/releases/latest) · [Download the 1.6.0 desktop release](https://github.com/bel1ever1314/cs2-career/releases/tag/v1.6.0-hotfix.1) · [Changelog](RELEASE_NOTES.md) · [Feedback](https://github.com/bel1ever1314/cs2-career/issues)
 
+**2026-12-01 · 3D sticker update.** Open a weapon in the club computer’s inventory to edit its finish, wear and up to five stickers. The Windows download includes Bot Improver 1.4.10, updated in-game team avatar delivery and bot grenade presets. Its compatibility baseline is CS2 1.42.0.1 (2000950).
+
 The current version is **1.7.2**, with per-map tactic loading, custom VPK templates, uncapped Rating and match-result fixes. The **1.6.0-hotfix.1** desktop version remains available separately.
 
 **CS2 2000933 compatibility — 2026-10-15:** Updates tactical navigation and look validation, and adds a BotAimImprover patch that looks up `m_pBot` through schema instead of a fixed offset. Retains Bot Improver 1.4.6, missing-component downloads on explicit installation, and repeated match-preparation fixes. Full gameplay validation remains pending. See the [2000933 test checklist](docs/CS2-2000933-测试清单.md).
@@ -137,7 +141,7 @@ The local ladder uses your current career player. The two highest-rated particip
 
 ### Playing in CS2
 
-Install and sign into Steam and CS2. The current integrated Windows package includes Bot Improver 1.4.7 and its runtime dependencies; no separate enhancement download is required.
+Install and sign into Steam and CS2. The current integrated Windows package includes Bot Improver 1.4.10 and its runtime dependencies; no separate enhancement download is required.
 
 1. Fully exit CS2 and confirm your Steam and CS2 paths in Settings. Choosing Enter CS2 prepares missing or outdated bundled components offline, backing up replaced files. Current components are reused; no separate install action is needed.
 2. Prepare a career, ladder, or custom match, complete the player draft and map veto, then launch CS2.
@@ -147,7 +151,7 @@ On match day, you can also travel to the assigned venue from the doorway. Prepar
 
 “Check for bot-enhancement updates” only contacts GitHub when you click it and never downloads or replaces components automatically. In-game skin swapping starts disabled; enable it in Settings if you want to use it.
 
-This version includes Bot Improver 1.4.7. Source builds without the bundle retain the external installer. Accepted action radio commands such as Follow Me or Fall Back interrupt your team's custom tactics, including waypoint waits. Ordinary information calls keep the tactic running.
+This version includes Bot Improver 1.4.10. Source builds without the bundle retain the external installer. Accepted action radio commands such as Follow Me or Fall Back interrupt your team's custom tactics, including waypoint waits. Ordinary information calls keep the tactic running.
 
 Use these plugins for **local bot matches with `-insecure`**. Settings provides a one-click plugin switch, and Career restores the normal environment after its CS2 session exits. Before official matchmaking, confirm normal mode and remove `-insecure` from your Steam launch options.
 

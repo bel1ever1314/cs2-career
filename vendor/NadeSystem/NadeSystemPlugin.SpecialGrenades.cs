@@ -43,8 +43,7 @@ public partial class NadeSystemPlugin : BasePlugin
     private HookResult OnBombBeginDefuse(EventBombBegindefuse @event, GameEventInfo info)
     {
         var bot = @event.Userid;
-        if (bot == null || !bot.IsValid || !bot.IsBot) return HookResult.Continue;
-        if (bot.HasBeenControlledByPlayerThisRound) return HookResult.Continue;
+        if (!IsAutonomousBot(bot)) return HookResult.Continue;
 
         var pawn = bot.PlayerPawn?.Value;
         if (pawn == null || !pawn.IsValid || !bot.PawnIsAlive)
@@ -91,8 +90,7 @@ public partial class NadeSystemPlugin : BasePlugin
         if (_plantSmokeUsed) return HookResult.Continue;
 
         var bot = @event.Userid;
-        if (bot == null || !bot.IsValid || !bot.IsBot) return HookResult.Continue;
-        if (bot.HasBeenControlledByPlayerThisRound) return HookResult.Continue;
+        if (!IsAutonomousBot(bot)) return HookResult.Continue;
 
         if (Random.Shared.NextDouble() >= 0.33) return HookResult.Continue;
 
@@ -122,8 +120,7 @@ public partial class NadeSystemPlugin : BasePlugin
     {
         if (_botNadesMode == "off") return;
         var victim = @event.Userid;
-        if (victim == null || !victim.IsValid || !victim.IsBot) return;
-        if (victim.HasBeenControlledByPlayerThisRound) return;
+        if (!IsAutonomousBot(victim)) return;
 
         var pawn = victim.PlayerPawn?.Value;
         if (pawn == null || !pawn.IsValid || !victim.PawnIsAlive) return;
@@ -168,14 +165,14 @@ public partial class NadeSystemPlugin : BasePlugin
     {
         if (_botNadesMode == "off") return;
         var victim = @event.Userid;
-        if (victim == null || !victim.IsValid || !victim.IsBot) return;
-        if (victim.HasBeenControlledByPlayerThisRound) return;
+        if (!IsAutonomousBot(victim)) return;
 
         var victimPawn = victim.PlayerPawn?.Value;
         if (victimPawn == null || !victimPawn.IsValid || !victim.PawnIsAlive) return;
 
         var attacker = @event.Attacker;
-        if (attacker == null || !attacker.IsValid || attacker.IsBot || !attacker.PawnIsAlive) return;
+        if (attacker == null || !attacker.IsValid || !attacker.PawnIsAlive
+            || attacker.IsBot || attacker.PlayerPawn.Value?.Bot is not null) return;
 
         if (attacker.TeamNum == victim.TeamNum) return;   // only retaliate against the enemies
         if (_roundOver) return;

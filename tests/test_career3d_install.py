@@ -1,6 +1,6 @@
 from unittest.mock import ANY
 from application_double import ApplicationDouble
-"""Setup tests use only synthetic E: QA files, never the player's game files."""
+"""Setup tests use only temporary synthetic files, never the player's game files."""
 from copy import deepcopy
 import json
 import os
@@ -14,7 +14,7 @@ from unittest.mock import patch
 from tools import career3d_install as install
 
 
-QA_ROOT = Path('E:/CS2CareerTools/Career3DInstallerChecks-20261002/qa')
+QA_ROOT = Path(tempfile.gettempdir()) / 'cs2career-install-tests'
 FIXTURE_GI = b'GameInfo { FileSystem { SearchPaths { Game csgo } } }'
 
 
@@ -467,7 +467,7 @@ class BundledInstallTests(unittest.TestCase):
         (mod / 'addons/BotHider').mkdir()
         (mod / 'addons/BotHider/runtime.dll').write_bytes(b'fixture BotHider')
         vendor = self.root / 'fixture-vendor'
-        for name in ('CareerMatch', 'BotBuy', 'BotAimImprover'):
+        for name in self.launch.CAREER_RUNTIME_PLUGINS:
             folder = vendor / name
             folder.mkdir(parents=True)
             (folder / (name + '.dll')).write_bytes(('fixture ' + name).encode('ascii'))
@@ -482,7 +482,7 @@ class BundledInstallTests(unittest.TestCase):
             result = install.install_bundle(self.state, {**self.body, 'source':'external'})
         self.assertTrue(self.game.is_relative_to(QA_ROOT.resolve()))
         self.assertEqual((self.game / 'addons/metamod/runtime.dll').read_bytes(), b'user-selected runtime')
-        for name in ('CareerMatch', 'BotBuy', 'BotAimImprover'):
+        for name in self.launch.CAREER_RUNTIME_PLUGINS:
             folder = self.game / 'addons/counterstrikesharp/plugins' / name
             self.assertEqual((folder / (name + '.dll')).read_bytes(), ('fixture ' + name).encode('ascii'))
             self.assertEqual((folder / (name + '.deps.json')).read_text('utf-8'), '{}')

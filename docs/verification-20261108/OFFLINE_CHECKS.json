@@ -1,0 +1,81 @@
+{
+  "runtime_python_tests": {
+    "run": 70,
+    "passed": 70,
+    "skipped": 0
+  },
+  "installer_python_tests": {
+    "run": 36,
+    "passed": 36
+  },
+  "native_rule_tests": {
+    "nade_budget": "passed",
+    "aim_schema_cases": 12,
+    "identity_and_tactical_regressions": "passed"
+  },
+  "godot_startup": {
+    "headless_exit_code": 0,
+    "script_errors": 0
+  },
+  "frozen_packages": [
+    {
+      "package": "patched-147-backend",
+      "backend_started": true,
+      "authenticated_context": true,
+      "settings_read": true,
+      "installations": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "repair": false
+        },
+        {
+          "attempt": 2,
+          "ok": true,
+          "repair": false
+        },
+        {
+          "attempt": 3,
+          "ok": true,
+          "repair": true
+        }
+      ],
+      "five_career_plugins_verified": true,
+      "backups": 3,
+      "runtime_revision": "windows-20261108.1-improver148",
+      "live_cs2_gameplay": false
+    },
+    {
+      "package": "rebuilt-3d",
+      "backend_started": true,
+      "authenticated_context": true,
+      "settings_read": true,
+      "installations": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "repair": false
+        },
+        {
+          "attempt": 2,
+          "ok": true,
+          "repair": false
+        },
+        {
+          "attempt": 3,
+          "ok": true,
+          "repair": true
+        }
+      ],
+      "five_career_plugins_verified": true,
+      "backups": 3,
+      "runtime_revision": "windows-20261108.1-improver148",
+      "live_cs2_gameplay": false
+    }
+  ],
+  "patch_rollback": "passed",
+  "unknown_custom_plugin_rejected_before_write": true,
+  "user_save_sentinel_preserved": true,
+  "live_cs2_gameplay": false,
+  "two_d_complete_client_available": false
+}

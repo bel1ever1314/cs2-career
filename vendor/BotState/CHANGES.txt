@@ -6,3 +6,10 @@ Career patch 1.10.4-career1:
   hearing and existing smoke behavior. Preserve upstream performance changes.
 Compiled with CounterStrikeSharp.API 1.0.378 and the 1.4.7 BotControllerApi.
 Live CS2 testing pending.
+
+2026-11-08: rebased on Bot Improver 1.4.8 (ae672d36ab3ba0717bc921187d0aa44786b8a864).
+Compiled against CounterStrikeSharp.API 1.0.379. Career rules retained.
+Live CS2 gameplay has not been revalidated for this build.
+
+2026-11-29: the 1.4.10 Windows archive ships the same upstream plugin DLL.
+Rebuilt the career changes against CounterStrikeSharp.API 1.0.381.

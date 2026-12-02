@@ -1,0 +1,6 @@
+{
+  "version": "4.7.2-stable",
+  "executable_sha256": "ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424",
+  "source": "https://github.com/godotengine/godot/tree/4.7.2-stable",
+  "distribution": "official Windows editor binary used as portable project runner"
+}

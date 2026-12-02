@@ -716,22 +716,22 @@ class BundledCompatibilityCohortTests(unittest.TestCase):
             with self.subTest(component=name):
                 self.assertEqual(components[name]['url'], base['url'])
                 self.assertEqual(components[name]['sha256'], base['sha256'])
-        self.assertEqual(components['CounterStrikeSharp']['version'], '1.0.378')
+        self.assertEqual(components['CounterStrikeSharp']['version'], '1.0.381')
         self.assertIn(NATIVE, components['BotController']['required_paths'])
         self.assertIn('addons/counterstrikesharp/shared/BotControllerApi/BotControllerApi.dll',
                       components['BotController API']['required_paths'])
 
-    def test_improver147_is_pinned_first_and_replaces_complete_old_behavior_cohort(self):
+    def test_improver1410_is_pinned_first_and_replaces_complete_old_behavior_cohort(self):
         root = Path(__file__).resolve().parents[1]
         with patch('cs2career.paths.data_file', return_value=root / 'cs2career/data/cs2_runtime_compat.json'):
             manifest = compat.load_runtime_manifest()
-        self.assertEqual(manifest['revision'], 'windows-20261025.1-improver147')
+        self.assertEqual(manifest['revision'], 'windows-20261129.1-improver1410')
         base = manifest['components'][0]
         self.assertEqual(base['name'], 'CS2 Bot Improver')
-        self.assertEqual(base['version'], '1.4.7')
-        self.assertEqual(base['url'], 'https://github.com/ed0ard/CS2-Bot-Improver/releases/download/v1.4.7/CS2BotImprover.zip')
-        self.assertEqual(base['sha256'], '2018c8925dc5fced00a5dbde87efa65de4181613f2e0246f4a416349eae36b56')
-        self.assertEqual(base['size'], 73702554)
+        self.assertEqual(base['version'], '1.4.10')
+        self.assertEqual(base['url'], 'https://github.com/ed0ard/CS2-Bot-Improver/releases/download/v1.4.10/CS2BotImprover.zip')
+        self.assertEqual(base['sha256'], '8f6013be680236e47ff984e85ca9f6d06224e9f6cde2a293df7296639028b515')
+        self.assertEqual(base['size'], 73819189)
         for plugin in ('BotAI', 'BotAimImprover', 'BotState', 'NadeSystem'):
             self.assertIn('addons/counterstrikesharp/plugins/' + plugin, base['replace_paths'])
             self.assertIn('addons/counterstrikesharp/plugins/' + plugin, base['allow_paths'])
@@ -749,17 +749,17 @@ class BundledCompatibilityCohortTests(unittest.TestCase):
         self.assertEqual(audited_hashes.get(
             '8645168D4BB6A55CE8A8AC4246BCE394496E4EECF4F56C2F2A7932A98EB75D61'), '22')
         self.assertIn('AuditedAbiForHash(hash);', source)
-        self.assertIn('CompatibleAbi(hash, Export<VersionFn>("GetVersion")(), exports)', source)
-        self.assertIn('if (AuditedModules.ContainsKey(hash)) return ValidateAbi(hash, actual);', source)
+        self.assertIn('CompatibleAbi(hash, reported, exports)', source)
+        self.assertIn('if (AuditedModules.ContainsKey(hash)) return ValidateAbi(hash, actual.Value);', source)
 
 
-@unittest.skipUnless(os.environ.get('CS2CAREER_TEST_IMPROVER147_ZIP'),
-                     'Set CS2CAREER_TEST_IMPROVER147_ZIP to the official release archive')
-class OfficialImprover147Tests(unittest.TestCase):
+@unittest.skipUnless(os.environ.get('CS2CAREER_TEST_IMPROVER1410_ZIP'),
+                     'Set CS2CAREER_TEST_IMPROVER1410_ZIP to the official release archive')
+class OfficialImprover1410Tests(unittest.TestCase):
     """Optional release gate using real, hash-verified upstream files; no game startup."""
 
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory(prefix='improver147-')
+        self.tmp = tempfile.TemporaryDirectory(prefix='improver1410-')
         self.addCleanup(self.tmp.cleanup)
         self.base = Path(self.tmp.name)
         # The real .NET payload can exceed MAX_PATH inside the runtime cache.
@@ -771,7 +771,7 @@ class OfficialImprover147Tests(unittest.TestCase):
         self.game.mkdir()
         self.mod = self.base / 'official'
         self.manifest = compat.load_runtime_manifest()
-        self.archive = Path(os.environ['CS2CAREER_TEST_IMPROVER147_ZIP'])
+        self.archive = Path(os.environ['CS2CAREER_TEST_IMPROVER1410_ZIP'])
         self.assertEqual(compat._hash(self.archive), self.manifest['components'][0]['sha256'])
         with zipfile.ZipFile(self.archive) as pack:
             for entry in pack.infolist():
@@ -779,7 +779,7 @@ class OfficialImprover147Tests(unittest.TestCase):
                 if relative.parts[0] in ('addons', 'cfg', 'overrides'):
                     pack.extract(entry, self.mod)
 
-    def test_complete_147_installs_offline_without_downgrade_or_source_writes(self):
+    def test_complete_1410_installs_offline_without_downgrade_or_source_writes(self):
         before = {rel.as_posix(): compat._hash(path) for path, rel in compat._source_plan(self.mod)}
         with patch.object(compat, '_download_archive', side_effect=AssertionError('must be offline')):
             result = compat.prepare_runtime(self.root, self.mod, self.game)
@@ -795,7 +795,7 @@ class OfficialImprover147Tests(unittest.TestCase):
         self.assertEqual(before, {rel.as_posix(): compat._hash(path)
                                  for path, rel in compat._source_plan(self.mod)})
 
-    def test_mixed_behavior_dlls_are_not_accepted_as_complete_147(self):
+    def test_mixed_behavior_dlls_are_not_accepted_as_complete_1410(self):
         (self.mod / 'addons/counterstrikesharp/plugins/BotState/BotState.dll').write_bytes(b'older behavior')
         with patch.object(compat, '_download_archive', side_effect=AssertionError('offline gate')):
             with self.assertRaisesRegex(ValueError, 'CS2 Bot Improver'):

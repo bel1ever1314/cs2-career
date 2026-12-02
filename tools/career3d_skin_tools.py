@@ -58,13 +58,16 @@ def _item(state, item_id):
     return row
 
 
-def _catalog(row):
+def _catalog(row, additions=None):
     """Validate and project server-owned native metadata, without asset URLs."""
     from cs2career.career import skins
     from cs2career.career.skin_crafts import _catalog_index, _integer, _limits
 
     core = skins._item_core(row)
     known = skins.sticker_catalog_for_item(row)
+    if additions:
+        from cs2career.services.sticker_library import augment
+        known = augment(known, additions)
     kits, models = _catalog_index(known)
     raw_model = models.get(str(core['def']), models.get(core['def']))
     model = None
@@ -161,7 +164,7 @@ def apply_stickers(state, body):
     if type(expected) is not str or not re.fullmatch(r'[0-9a-f]{64}', expected):
         raise ValueError('expected_hash 必须是当前饰品的外观哈希。')
     row = _item(state, body['id'])
-    core, known, _model, _kits, editable = _catalog(row)
+    core, known, _model, _kits, editable = _catalog(row, body.get('stickers'))
     if _snapshot(row, core, known)['hash'] != expected:
         raise ValueError('饰品外观已变化，请重新读取后再编辑。')
     stickers = body['stickers']

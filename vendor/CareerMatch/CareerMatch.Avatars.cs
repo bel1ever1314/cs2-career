@@ -58,12 +58,35 @@ public sealed partial class CareerMatchPlugin
             _avatarDelivery.Update(slot, bot.PlayerId, bot.AvatarHash, bot.SteamId,
                 Environment.TickCount64 / 1000.0, bridge.Managed(slot), bridge.SteamId(slot), bridge.Applied(slot),
                 () => {
-                    if (!TryValidatedAvatarPath(bot, out var path, out var error))
+                    if (!TryReadMatchAvatar(bot, out var image, out var error))
                     { _avatarError = error; return false; }
-                    return bridge.Send(slot, path);
+                    var filename = PublishBotHiderAvatar(ModuleDirectory, bot.AvatarHash, image);
+                    return bridge.Send(slot, filename);
                 });
         }
         catch (Exception ex) { _avatarError = (ex.InnerException ?? ex).Message; }
+    }
+
+    // BotHider 0.7.2 resolves names inside game/csgo/addons/avatars.
+    // The match request continues to refer to its own validated copy.
+    private static string PublishBotHiderAvatar(string moduleDirectory, string validatedHash, byte[] image)
+    {
+        var directory = Path.GetFullPath(Path.Combine(moduleDirectory, "..", "..", "..", "avatars"));
+        var filename = $"career-{validatedHash.ToLowerInvariant()}.png";
+        var target = Path.Combine(directory, filename);
+        var file = new FileInfo(target);
+        if (file.Exists && file.Length == image.Length && File.ReadAllBytes(target).AsSpan().SequenceEqual(image))
+            return filename;
+
+        Directory.CreateDirectory(directory);
+        var pending = Path.Combine(directory, Path.GetRandomFileName());
+        try
+        {
+            File.WriteAllBytes(pending, image);
+            File.Move(pending, target, true);
+        }
+        finally { File.Delete(pending); }
+        return filename;
     }
 
     private void WriteAvatarStatus()

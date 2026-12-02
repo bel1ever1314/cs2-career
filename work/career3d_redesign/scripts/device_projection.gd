@@ -3,7 +3,7 @@ extends RefCounted
 static func signature(page: String, context: Dictionary) -> String:
 	var fields: Array = {
 		"home":["date", "player", "inbox", "stories", "nextmatch"],
-		"desktop":["date", "player", "attr_points", "inbox", "nextmatch"],
+		"desktop":["date", "player", "attr_points", "inbox", "nextmatch", "pending_autograph"],
 		"battle":["nextmatch", "match_preflight", "ladder", "quick", "custom"],
 		"career_match":["nextmatch", "match_preflight", "recent_matches", "player", "stories"],
 		"quick":["quick", "nextmatch", "stories", "date", "world"],

@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "revision": "windows-20261025.1-improver147",
-  "checked_date": "2026-10-25",
+  "revision": "windows-20261129.1-improver1410",
+  "checked_date": "2026-11-29",
   "platform": "windows-x64",
-  "game_build": "",
+  "game_build": "2000950",
   "components": [
     {
       "name": "CS2 Bot Improver",
-      "version": "1.4.7",
-      "url": "https://github.com/ed0ard/CS2-Bot-Improver/releases/download/v1.4.7/CS2BotImprover.zip",
-      "sha256": "2018c8925dc5fced00a5dbde87efa65de4181613f2e0246f4a416349eae36b56",
-      "size": 73702554,
+      "version": "1.4.10",
+      "url": "https://github.com/ed0ard/CS2-Bot-Improver/releases/download/v1.4.10/CS2BotImprover.zip",
+      "sha256": "8f6013be680236e47ff984e85ca9f6d06224e9f6cde2a293df7296639028b515",
+      "size": 73819189,
       "replace_paths": [
         "addons/counterstrikesharp/plugins/BotAI",
         "addons/counterstrikesharp/plugins/BotAimImprover",
@@ -47,6 +47,7 @@
       "required_paths": [
         "addons/counterstrikesharp/plugins/BotAI/BotAI.dll",
         "addons/counterstrikesharp/plugins/BotAI/BotAI.deps.json",
+        "addons/counterstrikesharp/plugins/BotAI/gamedata.json",
         "addons/counterstrikesharp/plugins/BotAimImprover/BotAimImprover.dll",
         "addons/counterstrikesharp/plugins/BotAimImprover/BotAimImprover.deps.json",
         "addons/counterstrikesharp/plugins/BotState/BotState.dll",
@@ -65,9 +66,9 @@
     },
     {
       "name": "Metamod",
-      "version": "bundled-1.4.7",
-      "url": "https://github.com/ed0ard/CS2-Bot-Improver/releases/download/v1.4.7/CS2BotImprover.zip",
-      "sha256": "2018c8925dc5fced00a5dbde87efa65de4181613f2e0246f4a416349eae36b56",
+      "version": "2.0.0-dev+1491",
+      "url": "https://github.com/ed0ard/CS2-Bot-Improver/releases/download/v1.4.10/CS2BotImprover.zip",
+      "sha256": "8f6013be680236e47ff984e85ca9f6d06224e9f6cde2a293df7296639028b515",
       "replace_paths": [
         "addons/metamod/bin"
       ],
@@ -84,13 +85,13 @@
         "addons/metamod/bin/win64/server.dll",
         "addons/metamod_x64.vdf"
       ],
-      "size": 73702554
+      "size": 73819189
     },
     {
       "name": "CounterStrikeSharp",
-      "version": "1.0.378",
-      "url": "https://github.com/ed0ard/CS2-Bot-Improver/releases/download/v1.4.7/CS2BotImprover.zip",
-      "sha256": "2018c8925dc5fced00a5dbde87efa65de4181613f2e0246f4a416349eae36b56",
+      "version": "1.0.381",
+      "url": "https://github.com/ed0ard/CS2-Bot-Improver/releases/download/v1.4.10/CS2BotImprover.zip",
+      "sha256": "8f6013be680236e47ff984e85ca9f6d06224e9f6cde2a293df7296639028b515",
       "replace_paths": [
         "addons/counterstrikesharp/bin",
         "addons/counterstrikesharp/api",
@@ -115,13 +116,13 @@
         "addons/counterstrikesharp/dotnet/dotnet.exe",
         "addons/metamod/counterstrikesharp.vdf"
       ],
-      "size": 73702554
+      "size": 73819189
     },
     {
       "name": "BotController",
-      "version": "bundled-1.4.7",
-      "url": "https://github.com/ed0ard/CS2-Bot-Improver/releases/download/v1.4.7/CS2BotImprover.zip",
-      "sha256": "2018c8925dc5fced00a5dbde87efa65de4181613f2e0246f4a416349eae36b56",
+      "version": "bundled-1.4.10",
+      "url": "https://github.com/ed0ard/CS2-Bot-Improver/releases/download/v1.4.10/CS2BotImprover.zip",
+      "sha256": "8f6013be680236e47ff984e85ca9f6d06224e9f6cde2a293df7296639028b515",
       "replace_paths": [
         "addons/BotController/bin",
         "addons/BotController/gamedata.json"
@@ -135,13 +136,13 @@
         "addons/BotController/gamedata.json",
         "addons/metamod/BotController.vdf"
       ],
-      "size": 73702554
+      "size": 73819189
     },
     {
       "name": "BotController API",
-      "version": "bundled-1.4.7",
-      "url": "https://github.com/ed0ard/CS2-Bot-Improver/releases/download/v1.4.7/CS2BotImprover.zip",
-      "sha256": "2018c8925dc5fced00a5dbde87efa65de4181613f2e0246f4a416349eae36b56",
+      "version": "bundled-1.4.10",
+      "url": "https://github.com/ed0ard/CS2-Bot-Improver/releases/download/v1.4.10/CS2BotImprover.zip",
+      "sha256": "8f6013be680236e47ff984e85ca9f6d06224e9f6cde2a293df7296639028b515",
       "replace_paths": [
         "addons/counterstrikesharp/shared/BotControllerApi",
         "addons/counterstrikesharp/plugins/BotControllerImpl"
@@ -154,16 +155,16 @@
         "addons/counterstrikesharp/shared/BotControllerApi/BotControllerApi.dll",
         "addons/counterstrikesharp/plugins/BotControllerImpl/BotControllerImpl.dll"
       ],
-      "size": 73702554
+      "size": 73819189
     },
     {
       "name": "BotHider",
-      "version": "bundled-1.4.7",
+      "version": "bundled-1.4.10",
       "preserve_paths": [
         "addons/BotHider/config.json"
       ],
-      "url": "https://github.com/ed0ard/CS2-Bot-Improver/releases/download/v1.4.7/CS2BotImprover.zip",
-      "sha256": "2018c8925dc5fced00a5dbde87efa65de4181613f2e0246f4a416349eae36b56",
+      "url": "https://github.com/ed0ard/CS2-Bot-Improver/releases/download/v1.4.10/CS2BotImprover.zip",
+      "sha256": "8f6013be680236e47ff984e85ca9f6d06224e9f6cde2a293df7296639028b515",
       "replace_paths": [
         "addons/BotHider/bin",
         "addons/BotHider/gamedata.json",
@@ -185,16 +186,16 @@
         "addons/counterstrikesharp/plugins/BotHiderImpl/BotHiderImpl.dll",
         "addons/metamod/BotHider.vdf"
       ],
-      "size": 73702554
+      "size": 73819189
     },
     {
       "name": "BotVision",
-      "version": "bundled-1.4.7",
+      "version": "bundled-1.4.10",
       "preserve_paths": [
         "addons/BotVision/config.json"
       ],
-      "url": "https://github.com/ed0ard/CS2-Bot-Improver/releases/download/v1.4.7/CS2BotImprover.zip",
-      "sha256": "2018c8925dc5fced00a5dbde87efa65de4181613f2e0246f4a416349eae36b56",
+      "url": "https://github.com/ed0ard/CS2-Bot-Improver/releases/download/v1.4.10/CS2BotImprover.zip",
+      "sha256": "8f6013be680236e47ff984e85ca9f6d06224e9f6cde2a293df7296639028b515",
       "replace_paths": [
         "addons/BotVision/bin",
         "addons/BotVision/gamedata.json"
@@ -208,13 +209,13 @@
         "addons/BotVision/gamedata.json",
         "addons/metamod/BotVision.vdf"
       ],
-      "size": 73702554
+      "size": 73819189
     },
     {
       "name": "BotRandomizer",
-      "version": "bundled-1.4.7",
-      "url": "https://github.com/ed0ard/CS2-Bot-Improver/releases/download/v1.4.7/CS2BotImprover.zip",
-      "sha256": "2018c8925dc5fced00a5dbde87efa65de4181613f2e0246f4a416349eae36b56",
+      "version": "bundled-1.4.10",
+      "url": "https://github.com/ed0ard/CS2-Bot-Improver/releases/download/v1.4.10/CS2BotImprover.zip",
+      "sha256": "8f6013be680236e47ff984e85ca9f6d06224e9f6cde2a293df7296639028b515",
       "replace_paths": [
         "addons/counterstrikesharp/plugins/BotRandomizer"
       ],
@@ -227,13 +228,13 @@
         "addons/counterstrikesharp/plugins/BotRandomizer/cosmetic_catalog.json",
         "addons/counterstrikesharp/plugins/BotRandomizer/charm_placements.json"
       ],
-      "size": 73702554
+      "size": 73819189
     }
   ],
   "validation": "offline-prepared; live CS2 verification pending",
   "cs2_news_baseline": {
-    "gid": "1847286114034398",
-    "date": "2026-10-22",
-    "timestamp": 1792709770
+    "gid": "1849827110444052",
+    "date": "2026-11-23",
+    "timestamp": 1795474927
   }
 }

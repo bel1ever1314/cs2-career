@@ -1,0 +1,22 @@
+3D appearance and sticker data attribution
+
+Sticker definitions and localized names:
+https://github.com/ByMykel/CSGO-API (MIT; CSGO-API-MIT.txt)
+Source snapshots and hashes: cs2career/data/sticker_links.json.gz.
+BUFF product IDs:
+https://github.com/EricZhu-42/SteamTradingSite-ID-Mapper (CC BY 4.0)
+License: SteamTradingSite-ID-Mapper-CC-BY-4.0.txt.
+Mappings were joined by exact market name; ambiguous mappings were excluded.
+
+Weapon metadata, geometry and material recipes:
+https://github.com/ianlucas/cs2-lib (MIT; cs2-lib-MIT.txt)
+Public asset host: https://cdn.cstrike.app
+Model meshes were decompressed into standard glTF buffers for Godot.
+Decoder: meshoptimizer (MIT; Meshoptimizer-MIT.txt), build-time only.
+The build helper accepts a separately installed meshopt_decoder.module.js.
+
+Counter-Strike game artwork, models, textures, team marks and sticker images
+remain the property of Valve and their respective rights holders. Data-library
+licenses do not grant ownership of these third-party game assets.
+Steam preview images are fetched on demand from the trusted image host listed
+in the bundled catalogue and stored locally; user credentials are not accessed.

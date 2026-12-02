@@ -156,6 +156,9 @@ class ApplicationState:
         file_notices(self.career, self.season)
         from .career.predictions import reconcile as settle_predictions
         settle_predictions(self.career, self.season)
+        if getattr(self, 'memories_client', False):
+            from .services.career_memories import reconcile as reconcile_memories
+            reconcile_memories(self)
         self.persist()
 
     def poll_results(self) -> str:

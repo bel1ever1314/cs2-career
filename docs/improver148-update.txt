@@ -1,0 +1,19 @@
+CS2 生涯模拟器 · 2026-11-08 兼容更新
+
+3D 基础：官方 1.7.2 发布源码，提交 7aa58e281b9d2e933a8a7f5aa2b1d4268a2e8944。
+人机增强：Bot Improver 1.4.8，CounterStrikeSharp 1.0.379。
+采用此次官方运行组件的签名、偏移、配置和 BotRandomizer 更新。
+BotAimImprover 2.1.8 通过游戏 Schema 访问人机字段，避免继续使用旧固定偏移。
+BotState 1.10.6 保留生涯版的受伤不透烟揭示攻击者规则。
+CareerMatch、BotBuy、NadeSystem 及投掷物额度、闪光间隔规则保留并重新编译。
+适配 BotController 0.9.0 移除 GetVersion 的变化：仅对校验过的官方 DLL
+启用已核对的战术控制接口，缺少动作接口或未知的无版本 DLL 仍会拒绝绑定。
+
+双击“开始游戏.cmd”。进入设置后使用本包内置的 mod 运行组件准备 CS2。
+这份目录是新的独立版本；不会自动读取或覆盖旧存档。
+2D 完整工程仍待恢复，本 3D 包不包含 2D 界面。
+本次已执行的离线验证以 BUILD_STATUS.json 和验证记录为准。
+当前机器缺少完整 CS2 可执行文件，因此未重新完成实际进入 CS2 的游玩验证。
+新 CS2 server.dll 的原生导航、观察函数仍需实际游戏环境验证。
+
+官方更新：https://github.com/ed0ard/CS2-Bot-Improver/releases/tag/v1.4.8

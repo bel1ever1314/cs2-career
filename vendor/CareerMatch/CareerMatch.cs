@@ -289,9 +289,9 @@ public sealed partial class CareerMatchPlugin : BasePlugin
         return clean.Trim();
     }
 
-    private bool TryValidatedAvatarPath(BotConfig bot, out string commandPath, out string error)
+    private bool TryReadMatchAvatar(BotConfig bot, out byte[] image, out string error)
     {
-        commandPath = "";
+        image = [];
         error = "";
         try
         {
@@ -304,6 +304,11 @@ public sealed partial class CareerMatchPlugin : BasePlugin
                 error = "头像不在 CareerMatch 安全目录";
                 return false;
             }
+            if (full.IndexOfAny(['"', ';', '\r', '\n']) >= 0)
+            {
+                error = "头像路径包含不安全字符";
+                return false;
+            }
             var info = new FileInfo(full);
             if (!info.Exists || info.Length <= 0 || info.Length > 16 * 1024)
             {
@@ -312,7 +317,7 @@ public sealed partial class CareerMatchPlugin : BasePlugin
             }
             var payload = File.ReadAllBytes(full);
             ReadOnlySpan<byte> png = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
-            if (!payload.AsSpan().StartsWith(png))
+            if (payload.Length > 16 * 1024 || !payload.AsSpan().StartsWith(png))
             {
                 error = "头像不是 PNG";
                 return false;
@@ -324,13 +329,7 @@ public sealed partial class CareerMatchPlugin : BasePlugin
                 error = "头像 SHA-256 不一致";
                 return false;
             }
-            commandPath = full.Replace('\\', '/');
-            if (commandPath.IndexOfAny(['"', ';', '\r', '\n']) >= 0)
-            {
-                error = "头像路径包含不安全字符";
-                commandPath = "";
-                return false;
-            }
+            image = payload;
             return true;
         }
         catch (Exception ex)
@@ -627,7 +626,7 @@ public sealed partial class CareerMatchPlugin : BasePlugin
             return "Bot 合成 SteamID 缺失或不唯一";
         foreach (var bot in bots)
         {
-            if (!TryValidatedAvatarPath(bot, out _, out var avatarError))
+            if (!TryReadMatchAvatar(bot, out _, out var avatarError))
                 return $"{bot.PlayerId} 的安全头像无效: {avatarError}";
         }
         if (_request.Nonce != _request.BotProfile.Nonce) return "VPK nonce 与请求不一致";

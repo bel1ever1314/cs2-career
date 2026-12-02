@@ -168,6 +168,7 @@ func _process(delta: float) -> void:
 			calendar(add_days(str(context.get("date","")),1),false)
 
 func _has_pending_match() -> bool:
+	if context.get("pending_autograph") is Dictionary:return true
 	if context.get("rts", {}).get("pending", false): return true
 	if bool(context.get("training_pending", false)) or context.get("match_preflight", {}).get("session_pending", false):
 		return true

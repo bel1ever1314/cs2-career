@@ -32,6 +32,25 @@ try
     catch (InvalidOperationException error) { propagated = ReferenceEquals(error, failure); }
     if (!propagated) throw new Exception("Schema failure must not silently use old offsets.");
     checks++;
+    foreach (string missingField in new[] { "", "m_pBot", "m_targetSpot", "m_enemy", "m_isEnemyVisible" })
+    {
+        var queried = new HashSet<string>();
+        bool rejected = false;
+        try
+        {
+            PawnBotSchema.EnsureAvailable((className, fieldName) =>
+            {
+                string expectedClass = fieldName == "m_pBot" ? "CCSPlayerPawn" : "CCSBot";
+                if (className != expectedClass || !queried.Add(fieldName))
+                    throw new Exception("Invalid or repeated field lookup.");
+                return fieldName == missingField ? (short)0 : (short)16;
+            });
+        }
+        catch (InvalidOperationException) { rejected = true; }
+        if (rejected != (missingField != "") || (missingField == "" && queried.Count != 4))
+            throw new Exception("All native fields must be available before installing the aim hook.");
+        checks++;
+    }
     Console.WriteLine($"PASS {checks} schema resolver cases; no game runtime loaded.");
     return 0;
 }

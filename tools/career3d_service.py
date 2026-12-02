@@ -20,6 +20,8 @@ from urllib.parse import parse_qs, urlparse
 
 
 ROOT = Path(__file__).resolve().parents[1]
+if __package__ in (None, '') and not getattr(sys, 'frozen', False):
+    sys.path.insert(0, str(ROOT))
 PROTOCOL_VERSION = 1
 DEMO_SEED = 20260930
 MAX_CALENDAR_STEPS = 24
@@ -118,6 +120,7 @@ def _revision(state) -> int:
 def read_context(state, display_hour=8) -> dict:
     """Small read-only projection. Opening the phone cannot roll or save outcomes."""
     from cs2career.career.fast_mode import season_mode
+    from cs2career.services.career_memories import pending as pending_autograph
     c, s = state.career, state.season
     mine = c.my_team(s.teams) or {}
     you = c.my_player(s.teams) or c.you_card or {}
@@ -184,6 +187,7 @@ def read_context(state, display_hour=8) -> dict:
     from cs2career.world.map_form import public as map_performance
     from cs2career.career.predictions import summary as prediction_summary
     return {"ok": True, "protocol_version": PROTOCOL_VERSION, "isolated": True,
+            'pending_autograph': pending_autograph(state),
             "player": _player(you), "team": {"id": mine.get("id", ""), "name": mine.get("name", ""),
               "region": mine.get("region", ""), "rank": ranking, "money": mine.get("money", 0),
               "map_performance": map_performance(mine) if mine else [],
@@ -212,6 +216,9 @@ def read_context(state, display_hour=8) -> dict:
 
 def _pause(state):
     """Commands use ordinary business gates; no event choices are answered here."""
+    from cs2career.services.career_memories import pause_reason
+    if pause_reason(state):
+        return 'major_signature', pause_reason(state)
     if state.arena.pending:
         return "ladder_match", "天梯比赛正在启动或等待真实回传；日期与阵容已暂停，请先录入战绩或关闭房间。"
     if state.career.training_session:
@@ -316,6 +323,10 @@ def handler_class():
     from cs2career.storage.transaction import CommitPending
     from cs2career.league.outcomes import MatchPaused
     class Career3DHandler(Handler):
+        def do_POST(self):
+            self.state.memories_client = True
+            return super().do_POST()
+
         def _replay_result(self, result):
             return dict(result, context=read_context(self.state, self.server.display_hour))
 
@@ -335,6 +346,38 @@ def handler_class():
                     threading.Thread(target=self.server.shutdown, daemon=True).start()
 
         def do_GET(self):
+            self.state.memories_client = True
+            path = urlparse(self.path).path
+            if path in ('/api/3d/appearance/import', '/api/3d/appearance/preview', '/api/3d/stickers/image'):
+                if not self._allowed():
+                    self._json({'ok': False, 'msg': '会话已过期。'}, 403)
+                    return
+                query = parse_qs(urlparse(self.path).query)
+                try:
+                    if path.endswith('/preview'):
+                        from cs2career.services.appearance_preview import recipe
+                        result = {'preview': recipe(int(query['def'][0]), int(query['paint'][0]))}
+                    elif path.endswith('/image'):
+                        from cs2career.services.sticker_library import image_path
+                        result = {'image_path': image_path(int(query['def'][0]))}
+                    else:
+                        from copy import deepcopy
+                        from cs2career.services.appearance_editor import _item
+                        from cs2career.services.appearance_import import propose
+                        with self.server.state_lock:
+                            item = deepcopy(_item(self.state, query['id'][0]))
+                        result = {'proposal': propose(item, query['url'][0])}
+                    self._json({'ok': True, **result})
+                except (ValueError, KeyError, OSError) as exc:
+                    self._json({'ok': False, 'msg': str(exc)}, 400)
+                return
+            if path in ('/api/3d/appearance/catalog', '/api/3d/appearance/item',
+                        '/api/3d/stickers/search', '/api/3d/stickers/import', '/api/3d/memories'):
+                try:
+                    return Handler.do_GET(self)
+                except (ValueError, TypeError, OverflowError) as exc:
+                    self._json({'ok': False, 'msg': str(exc)}, 400)
+                    return
             if urlparse(self.path).path == '/api/3d/requests':
                 super().do_GET()
                 return
@@ -358,6 +401,21 @@ def handler_class():
 
         def _get(self):
             url = urlparse(self.path)
+            query = parse_qs(url.query)
+            if url.path in ('/api/3d/appearance/catalog', '/api/3d/appearance/item'):
+                from cs2career.services.appearance_editor import read
+                self._json({'ok': True, **read(self.state, url.path.rsplit('/',1)[1], query)})
+                return
+            if url.path.startswith('/api/3d/stickers/'):
+                from cs2career.services.sticker_library import search, from_link
+                value = from_link((query.get('url') or [''])[0]) if url.path.endswith('/import') else search(
+                    (query.get('q') or [''])[0], int((query.get('page') or ['1'])[0]))
+                self._json({'ok': True, **value})
+                return
+            if url.path == '/api/3d/memories':
+                from cs2career.services.career_memories import projection
+                self._json({'ok': True, **projection(self.state)})
+                return
             if url.path == '/api/3d/requests':
                 from cs2career.services.requests import request_result
                 from tools.career3d_attribute_draw import receipt_results
@@ -632,6 +690,14 @@ def handler_class():
                 elif path.startswith('/api/3d/predictions/'):
                     from cs2career.services.predictions import command
                     activity = command(self.state, path.rsplit('/', 1)[1], body)
+                    message = activity['reason']
+                elif path == '/api/3d/appearance/save':
+                    from cs2career.services.appearance_editor import save
+                    activity = save(self.state, body)
+                    message = activity['reason']
+                elif path.startswith('/api/3d/memories/'):
+                    from cs2career.services.career_memories import command
+                    activity = command(self.state, path.rsplit('/',1)[1], body)
                     message = activity['reason']
                 elif path.startswith('/api/3d/controls/'):
                     from cs2career.services.controls import controls_command

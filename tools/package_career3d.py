@@ -238,9 +238,9 @@ def stage_game(source, target, engine, media_config, *, version=VERSION):
         'real_seconds_per_game_minute': 1.0, 'start_hour': 8})
     write_json(target / 'data/media.json', media_config)
     project_file = target / 'project.godot'
-    text = project_file.read_text('utf-8').replace(
-        'config/name="CS2 Career · 俱乐部生活样板"',
-        f'config/name="CS2 Career {version} · 3D"')
+    text = re.sub(r'^config/name="[^"]*"$',
+                  lambda _: f'config/name="CS2 Career {version} · 3D"',
+                  project_file.read_text('utf-8'), flags=re.MULTILINE)
     project_file.write_text(text, encoding='utf-8')
     # Import in the distributed location; .godot editor metadata is never shipped.
     result = subprocess.run([str(engine), '--headless', '--path', str(target), '--import'],

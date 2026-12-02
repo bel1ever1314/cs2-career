@@ -1,12 +1,30 @@
 {
   "schema_version": 1,
   "messages": {
-    "roster.opening_date": {"zh":"开年完整阵容 · 资料日期 {date}", "en":"Opening roster · Source date {date}"},
-    "pace.title": {"zh":"生涯推进", "en":"Career progression"},
-    "pace.phone_hint": {"zh":"默认逐图模拟，每张图之间都可以亲自上场或切换 RTS。", "en":"Simulate one map at a time, and take over in CS2 or RTS between maps."},
-    "pace.open": {"zh":"打开比赛与战报", "en":"Open matches and reports"},
-    "pace.pause": {"zh":"暂停推进", "en":"Pause progression"},
-    "pace.resume": {"zh":"继续推进", "en":"Continue progression"},
+    "roster.opening_date": {
+      "zh": "开年完整阵容 · 资料日期 {date}",
+      "en": "Opening roster · Source date {date}"
+    },
+    "pace.title": {
+      "zh": "生涯推进",
+      "en": "Career progression"
+    },
+    "pace.phone_hint": {
+      "zh": "默认逐图模拟，每张图之间都可以亲自上场或切换 RTS。",
+      "en": "Simulate one map at a time, and take over in CS2 or RTS between maps."
+    },
+    "pace.open": {
+      "zh": "打开比赛与战报",
+      "en": "Open matches and reports"
+    },
+    "pace.pause": {
+      "zh": "暂停推进",
+      "en": "Pause progression"
+    },
+    "pace.resume": {
+      "zh": "继续推进",
+      "en": "Continue progression"
+    },
     "mail.inbox": {
       "zh": "收件箱",
       "en": "Inbox"
@@ -1583,25 +1601,93 @@
       "zh": "选择自己进 CS2 打，或直接模拟。战报会保存在这里，不计赛事积分、奖金或属性奖励。",
       "en": "Play in CS2 or simulate. Reports are saved here without tournament points, prizes or attribute rewards."
     },
-    "scrim.open_settings": {"zh":"打开 CS2 设置","en":"Open CS2 settings"},
-    "scrim.waiting": {"zh":"打完后读取战报。中途退出可重新进入，或返回预约后改用模拟。","en":"Collect the report when finished. After exiting early, restart the map or return to the booking to simulate."},
-    "scrim.collect": {"zh":"读取 CS2 战报","en":"Collect CS2 report"},
-    "scrim.start_ct": {"zh":"开局 CT 防守方","en":"Start as CT"},
-    "scrim.start_t": {"zh":"开局 T 进攻方","en":"Start as T"},
-    "scrim.launch": {"zh":"自己进 CS2 打","en":"Play in CS2"},
-    "scrim.restart": {"zh":"重新进入 CS2 · 重开本图","en":"Re-enter CS2 · restart map"},
-    "scrim.cancel": {"zh":"结束本次 CS2，返回预约","en":"End this CS2 session and return to booking"},
-    "market.custody": {"zh":"市场暂存","en":"Custody"},
-    "market.intel": {"zh":"消息与技能","en":"Intel & skills"},
-    "market.supplies": {"zh":"赛前补给","en":"Supplies"},
-    "market.equipped": {"zh":"已装备 %s","en":"Equipped %s"},
-    "market.potential_salary": {"zh":"潜力 {stars} · 预计月薪 {salary}","en":"Potential {stars} · Estimated monthly pay {salary}"},
-    "market.unscouted": {"zh":"待评估","en":"Unscouted"},
-    "market.predicted_potential_salary": {"zh":"预测潜力 {stars}（估算） · 预计月薪 {salary}","en":"Projected potential {stars} (estimate) · Estimated monthly pay {salary}"},
-    "market.potential_estimate_help": {"zh":"按年龄、长期实力和现有成长规则估算剩余巅峰；不修改实际潜力或成长，不保证达到。","en":"Remaining peak estimated from age, permanent ability and existing growth rules. Does not change actual potential or growth, and is not a guarantee."},
+    "scrim.open_settings": {
+      "zh": "打开 CS2 设置",
+      "en": "Open CS2 settings"
+    },
+    "scrim.waiting": {
+      "zh": "打完后读取战报。中途退出可重新进入，或返回预约后改用模拟。",
+      "en": "Collect the report when finished. After exiting early, restart the map or return to the booking to simulate."
+    },
+    "scrim.collect": {
+      "zh": "读取 CS2 战报",
+      "en": "Collect CS2 report"
+    },
+    "scrim.start_ct": {
+      "zh": "开局 CT 防守方",
+      "en": "Start as CT"
+    },
+    "scrim.start_t": {
+      "zh": "开局 T 进攻方",
+      "en": "Start as T"
+    },
+    "scrim.launch": {
+      "zh": "自己进 CS2 打",
+      "en": "Play in CS2"
+    },
+    "scrim.restart": {
+      "zh": "重新进入 CS2 · 重开本图",
+      "en": "Re-enter CS2 · restart map"
+    },
+    "scrim.cancel": {
+      "zh": "结束本次 CS2，返回预约",
+      "en": "End this CS2 session and return to booking"
+    },
+    "market.custody": {
+      "zh": "市场暂存",
+      "en": "Custody"
+    },
+    "market.intel": {
+      "zh": "消息与技能",
+      "en": "Intel & skills"
+    },
+    "market.supplies": {
+      "zh": "赛前补给",
+      "en": "Supplies"
+    },
+    "market.equipped": {
+      "zh": "已装备 %s",
+      "en": "Equipped %s"
+    },
+    "market.potential_salary": {
+      "zh": "潜力 {stars} · 预计月薪 {salary}",
+      "en": "Potential {stars} · Estimated monthly pay {salary}"
+    },
+    "market.unscouted": {
+      "zh": "待评估",
+      "en": "Unscouted"
+    },
+    "market.predicted_potential_salary": {
+      "zh": "预测潜力 {stars}（估算） · 预计月薪 {salary}",
+      "en": "Projected potential {stars} (estimate) · Estimated monthly pay {salary}"
+    },
+    "market.potential_estimate_help": {
+      "zh": "按年龄、长期实力和现有成长规则估算剩余巅峰；不修改实际潜力或成长，不保证达到。",
+      "en": "Remaining peak estimated from age, permanent ability and existing growth rules. Does not change actual potential or growth, and is not a guarantee."
+    },
     "device.synchronizing_2": {
       "zh": "同步资料中……",
       "en": "Synchronizing…"
+    },
+    "device.major_invite": {
+      "zh": "Major 参赛邀请 · ",
+      "en": "Major invitation · "
+    },
+    "device.sign_major": {
+      "zh": "亲手签署参赛纪念",
+      "en": "Sign your Major keepsake"
+    },
+    "device.keepsakes": {
+      "zh": "Major 签名 · 亲笔贴纸 · 照片收藏",
+      "en": "Major autographs · Handwritten stickers · Photos"
+    },
+    "device.edit_stickers": {
+      "zh": "编辑外观与贴纸",
+      "en": "Edit appearance and stickers"
+    },
+    "device.major_collection": {
+      "zh": "Major 签名与生涯收藏",
+      "en": "Major autographs and keepsakes"
     }
   }
 }

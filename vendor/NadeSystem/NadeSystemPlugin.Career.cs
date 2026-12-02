@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
 using CounterStrikeSharp.API.Modules.Timers;
+using Microsoft.Extensions.Logging;
 
 namespace NadeSystem;
 
@@ -11,12 +13,31 @@ public partial class NadeSystemPlugin
     private bool _careerBudgetStarted;
     private readonly CareerNadeBudget _careerBudget = new();
 
+    private static bool IsAutonomousBot([NotNullWhen(true)] CCSPlayerController? player)
+    {
+        if (player is not { IsValid: true, IsHLTV: false, ControllingBot: false,
+                HasBeenControlledByPlayerThisRound: false }) return false;
+        var pawn = player.PlayerPawn.Value;
+        // With player identities enabled, the controller can look human while its pawn still has a CS bot.
+        if (pawn is not { IsValid: true } || (!player.IsBot && pawn.Bot is null)) return false;
+        var owner = player.OriginalControllerOfCurrentPawn.Value;
+        return owner is not { IsValid: true } || owner.Handle == player.Handle;
+    }
+
     private void StartCareerBudget()
     {
         _careerBudgetStarted = true;
-        foreach (var bot in Utilities.GetPlayers())
-            if (bot.IsValid && bot.IsBot && bot.PawnIsAlive && !bot.HasBeenControlledByPlayerThisRound)
-                _careerBudget.AddBot(bot.Index, bot.TeamNum, (bot.InGameMoneyServices?.Account ?? 0) >= 300);
+        _roundNadeMoneyPerBot.Clear();
+        foreach (var bot in Utilities.FindAllEntitiesByDesignerName<CCSPlayerController>("cs_player_controller"))
+        {
+            if (!IsAutonomousBot(bot) || !bot.PawnIsAlive || bot.TeamNum is not (2 or 3)
+                || bot.InGameMoneyServices is not { } money) continue;
+            int available = Math.Max(0, money.Account);
+            _roundNadeMoneyPerBot[bot.Index] = available;
+            _careerBudget.AddBot(bot.Index, bot.TeamNum, available >= 300);
+        }
+        Logger.LogInformation("Grenade budget: preset={Preset} lineups={Lineups} bots={Bots}",
+            _botNadesMode, _mapNades.Count, _roundNadeMoneyPerBot.Count);
         int generation = _careerBudget.Generation;
         foreach (float seconds in new[] { 30f, 60f, 90f })
             AddTimer(seconds, () =>
@@ -25,8 +46,7 @@ public partial class NadeSystemPlugin
                 _careerBudget.Decay(index =>
                 {
                     var bot = Utilities.GetPlayerFromIndex((int)index);
-                    return bot != null && bot.IsValid && bot.IsBot && bot.PawnIsAlive
-                        && !bot.HasBeenControlledByPlayerThisRound;
+                    return IsAutonomousBot(bot) && bot.PawnIsAlive;
                 }, Random.Shared.NextDouble);
             }, TimerFlags.STOP_ON_MAPCHANGE);
     }
@@ -44,7 +64,7 @@ public partial class NadeSystemPlugin
         ulong targets = 0, Action<bool>? completed = null)
     {
         if (_botNadesMode == "off" || _roundOver || _freezeEndTime <= 0f
-            || !bot.IsValid || !bot.IsBot || !bot.PawnIsAlive || bot.HasBeenControlledByPlayerThisRound
+            || !IsAutonomousBot(bot) || !bot.PawnIsAlive
             || _replayBots.Contains(bot.Index) || IsOnCooldown(grenade.Id)) return false;
         string type = grenade.GrenadeType == "incgrenade" ? "molotov" : grenade.GrenadeType;
         var money = bot.InGameMoneyServices;
@@ -84,9 +104,8 @@ public partial class NadeSystemPlugin
             }, TimerFlags.STOP_ON_MAPCHANGE);
             completed?.Invoke(true);
             Utilities.SetStateChanged(bot, "CCSPlayerController", "m_pInGameMoneyServices");
-        }, () => ticket.Generation == _careerBudget.Generation && !_roundOver && bot.IsValid
-            && bot.IsBot && bot.PawnIsAlive && bot.TeamNum == ticket.Team
-            && !bot.HasBeenControlledByPlayerThisRound && money.Account >= cost);
+        }, () => ticket.Generation == _careerBudget.Generation && !_roundOver
+            && IsAutonomousBot(bot) && bot.PawnIsAlive && bot.TeamNum == ticket.Team && money.Account >= cost);
         return true;
     }
 }

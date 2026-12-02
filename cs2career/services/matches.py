@@ -39,6 +39,9 @@ def _pair(state, ident='', require=False):
 
 
 def _reason(state, match=None, ignore_session=False):
+    from .career_memories import pause_reason
+    if pause_reason(state):
+        return pause_reason(state)
     from cs2career.career import incidents
     c, s = state.career, state.season
     if c.training_session:
@@ -769,6 +772,10 @@ def season_command(state, action, body, *, simulation_limit=None):
             # Business persistence processes earned invitations and gates after
             # each ordinary command, exactly as the core UI's step requests.
             state.settle()
+            from .career_memories import pause_reason
+            if pause_reason(state):
+                latest = {**latest, 'status': 'paused', 'msg': pause_reason(state)}
+                break
             if result.get('status') not in ('progress', 'played'):
                 break
         out = {'reason': latest.get('msg', ''), 'status': latest.get('status', 'paused'),

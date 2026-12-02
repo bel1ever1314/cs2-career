@@ -28,7 +28,7 @@ public partial class NadeSystemPlugin : BasePlugin
     public override void Load(bool hotReload)
     {
         Directory.CreateDirectory(DataDir);
-        LoadDb();
+        LoadDb(Server.MapName);
 
         RegisterEventHandler<EventRoundStart>(OnRoundStart);
         RegisterEventHandler<EventRoundFreezeEnd>(OnFreezeEnd);
@@ -41,12 +41,12 @@ public partial class NadeSystemPlugin : BasePlugin
         RegisterEventHandler<EventPlayerBlind>(OnPlayerBlind);
         RegisterEventHandler<EventWeaponFire>(OnWeaponFire);
         RegisterEventHandler<EventPlayerSound>(OnPlayerSound);
-        RegisterListener<Listeners.OnMapStart>(_ =>
+        RegisterListener<Listeners.OnMapStart>(mapName =>
         {
             _careerBudget.Reset();
             _careerBudgetStarted = false;
             _db.Clear();
-            LoadDb();
+            LoadDb(mapName);
             _cooldowns.Clear();
             _roundCountByTeam.Clear();
             _replayBots.Clear();
@@ -94,7 +94,7 @@ public partial class NadeSystemPlugin : BasePlugin
         {
             foreach (var bot in Utilities.FindAllEntitiesByDesignerName<CCSPlayerController>("cs_player_controller"))
             {
-                if (!bot.IsValid || !bot.IsBot) continue;
+                if (!IsAutonomousBot(bot)) continue;
                 // Mark bots with < 2800 as poor
                 if (bot.InGameMoneyServices?.Account < 2800)
                     _poorBots.Add((uint)bot.Index);
@@ -109,14 +109,6 @@ public partial class NadeSystemPlugin : BasePlugin
         if (_careerBudgetStarted) return HookResult.Continue;
         _freezeEndTime = Server.CurrentTime;
         StartCareerBudget();
-        _roundNadeMoneyPerBot.Clear();
-        foreach (var bot in Utilities.FindAllEntitiesByDesignerName<CCSPlayerController>("cs_player_controller"))
-        {
-            if (!bot.IsValid || !bot.IsBot) continue;
-            var money = bot.InGameMoneyServices;
-            if (money == null) continue;
-            _roundNadeMoneyPerBot[(uint)bot.Index] = Math.Max(0, money.Account);
-        }
         return HookResult.Continue;
     }
 
@@ -191,11 +183,7 @@ public partial class NadeSystemPlugin : BasePlugin
     {
         var victim   = @event.Userid;
 
-        if (victim is null || !victim.IsValid || !victim.IsBot)
-            return HookResult.Continue;
-        // In case the bot has been taken over
-        bool isTakenOver = victim.HasBeenControlledByPlayerThisRound;
-        if (isTakenOver)
+        if (!IsAutonomousBot(victim))
             return HookResult.Continue;
 
         var pawn = victim.PlayerPawn?.Value;

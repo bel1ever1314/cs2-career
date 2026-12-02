@@ -124,7 +124,8 @@ def sticker_model_for_item(row: dict) -> dict | None:
 
 def sticker_catalog_for_item(row: dict) -> dict:
     model = sticker_model_for_item(row)
-    known = sticker_catalog()
+    from cs2career.services.sticker_library import augment
+    known = augment(sticker_catalog(), row.get('stickers', []))
     if not model:
         return known
     applied = _item_core(row)
@@ -396,7 +397,10 @@ def _item_core(row: dict) -> dict:
     """Resolve old item identifiers without validating optional decorations."""
     cat = skin_map().get(row.get("skin_id") or "") or {}
     slot = row.get("slot") or cat.get("slot") or ""
-    if cat and not row.get('source_pack_id'):
+    if row.get('appearance_paint') is not None:
+        paint = int(row['appearance_paint'])
+        defn = _def_of({**row, 'slot': slot})
+    elif cat and not row.get('source_pack_id'):
         paint = int(cat.get("paint") or 0)
         defn = _def_of(cat)
     else:

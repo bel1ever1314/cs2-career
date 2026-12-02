@@ -50,13 +50,10 @@ public partial class NadeSystemPlugin : BasePlugin
 
         foreach (var bot in allControllers)
         {
-            if (!bot.IsValid || !bot.IsBot) continue;
+            if (!IsAutonomousBot(bot)) continue;
             var pawn = bot.PlayerPawn?.Value;
             if (pawn == null || !pawn.IsValid) continue;
             if (pawn.Bot == null) continue;
-            // In case the bot has been taken over
-            bool isTakenOver = bot.HasBeenControlledByPlayerThisRound;
-            if (isTakenOver) continue;
 
             if (!bot.PawnIsAlive) continue;
             if (_replayBots.Contains((uint)bot.Index)) continue;

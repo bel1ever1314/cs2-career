@@ -105,7 +105,7 @@ public partial class NadeSystemPlugin : BasePlugin
                     foreach (var teammate in Utilities
                         .FindAllEntitiesByDesignerName<CCSPlayerController>("cs_player_controller"))
                     {
-                        if (!teammate.IsValid || !teammate.IsBot) continue;
+                        if (!IsAutonomousBot(teammate)) continue;
                         if ((int)teammate.TeamNum != (int)bot.TeamNum) continue;
                         _botFlashImmunityUntil[(uint)teammate.Index] = immuneUntil;
                     }

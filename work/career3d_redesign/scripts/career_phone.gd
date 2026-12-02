@@ -13,6 +13,7 @@ const PageProjection = preload("res://scripts/device_projection.gd")
 const ActionFeedback = preload("res://scripts/device_action_feedback.gd")
 const Fmt = preload("res://scripts/ui_format.gd")
 const Kit = preload("res://scripts/ui_kit.gd")
+var memories = preload("res://scripts/career_memories.gd").new()
 var PAGES: Dictionary:
 	get: return SharedData.page_titles(true)
 var APPS: Array:
@@ -62,6 +63,7 @@ var _toast_text := ""
 var action_feedback: Control
 
 func reset_career_views() -> void:
+	memories.reset()
 	_clear_action_feedback()
 	detail_intent_serial += 1
 	pending_detail_path = ""
@@ -90,6 +92,7 @@ func reset_career_views() -> void:
 	active_page = "home"
 
 func _ready() -> void:
+	memories.attach(self)
 	Locale.changed.connect(_language_changed)
 	layer = 30
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -279,6 +282,7 @@ func _back() -> void:
 		_home()
 
 func _context_changed() -> void:
+	if active_page == "memories": return
 	if active_page == "settings" and Computer.device_settings.dirty:
 		return
 	if screen.visible and rendered_context != PageProjection.signature(active_page, CareerBridge.context):
@@ -316,6 +320,7 @@ func _rebuild() -> void:
 			"quick": _quick()
 			"calendar": _calendar()
 			"profile": _profile()
+			"memories": memories.render(content)
 			"team": _team()
 			"player": _player()
 			"event": _event()
@@ -705,6 +710,7 @@ func _select_day(day: String) -> void:
 	_rebuild()
 
 func _profile() -> void:
+	_button(content,Locale.source("device.major_collection"),_navigate.bind("memories"),false)
 	var links := HBoxContainer.new()
 	UI.inset(content, links)
 	_button(links, Locale.source("device.chicken_appearance"), _computer_page.bind("appearance"), false)
@@ -1107,6 +1113,7 @@ func _refresh_settings_after_command() -> void:
 		_rebuild()
 
 func _finished(path: String, result: Dictionary) -> void:
+	if memories.finished(path,result):return
 	if is_instance_valid(action_feedback): action_feedback.call_deferred("finish_request", path, result)
 	if result.get("result_summary", false):
 		_toast_text = str(result.get("reason", result.get("msg", Locale.source("device.action_saved_check_your_current_progress"))))

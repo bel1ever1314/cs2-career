@@ -42,16 +42,24 @@ internal sealed class TacticalHoldControls : ITacticalTravelApi
     internal static readonly string[] RequiredExports = ["GetVersion", "IsLocked",
         "StartUsercmdMovement", "UpdateUsercmdMovement", "CancelUsercmdMovement",
         "StartUsercmdSuppression", "CancelUsercmdSuppression", "InjectUsercmd", "CancelUsercmdInjection"];
-    internal static int CompatibleAbi(string hash, int actual, IEnumerable<string> exports)
+    // BotController a46b15a and 6139b7f omit GetVersion. Both versions publish
+    // the same eight hold/travel exports, argument widths and return conventions.
+    internal const string Improver148ModuleSha256 = "BF40B15E0A00C60392B1CD728DB1F0A139E5F4C0771C16ED5B998056398C284C";
+    internal const string Improver1410ModuleSha256 = "E6AE3152A6FD50EB1CB336A438653F1D5CF2C73D873ABDA74798499E3167CF67";
+    internal static int CompatibleAbi(string hash, int? actual, IEnumerable<string> exports)
     {
-        var missing = RequiredExports.Except(exports, StringComparer.Ordinal).ToArray();
+        bool reviewedUnversioned = actual is null && hash is (Improver148ModuleSha256 or Improver1410ModuleSha256);
+        var required = reviewedUnversioned ? RequiredExports.Where(name => name != "GetVersion") : RequiredExports;
+        var missing = required.Except(exports, StringComparer.Ordinal).ToArray();
         if (missing.Length > 0) throw new InvalidDataException("hold_missing_exports:" + string.Join(",", missing));
-        if (AuditedModules.ContainsKey(hash)) return ValidateAbi(hash, actual);
+        if (reviewedUnversioned) return 22; // call contract, not an upstream-reported version
+        if (actual is null) throw new InvalidDataException("hold_missing_version");
+        if (AuditedModules.ContainsKey(hash)) return ValidateAbi(hash, actual.Value);
         // These exact ABI versions use the same Cdecl widths and token/return
         // conventions. A rebuild need not have the release's file hash. A new
         // ABI is NOT assumed compatible and never receives movement calls.
         if (actual is not (20 or 22)) throw new InvalidDataException($"hold_unsupported_ABI:{actual};supported=20,22");
-        return actual;
+        return actual.Value;
     }
     [DllImport("kernel32.dll", EntryPoint = "GetModuleHandleW", CharSet = CharSet.Unicode)]
     private static extern nint GetModuleHandle(string path);
@@ -75,8 +83,8 @@ internal sealed class TacticalHoldControls : ITacticalTravelApi
         T Export<T>(string name) where T : Delegate => Marshal.GetDelegateForFunctionPointer<T>(
             NativeLibrary.GetExport(module, "BotController_" + name));
         var exports = RequiredExports.Where(name => NativeLibrary.TryGetExport(module, "BotController_" + name, out _)).ToArray();
-        if (!exports.Contains("GetVersion")) throw new InvalidDataException("hold_missing_exports:GetVersion");
-        _abi = CompatibleAbi(hash, Export<VersionFn>("GetVersion")(), exports);
+        int? reported = exports.Contains("GetVersion") ? Export<VersionFn>("GetVersion")() : null;
+        _abi = CompatibleAbi(hash, reported, exports);
         _locked = Export<LockedFn>("IsLocked");
         _move = Export<MoveFn>("StartUsercmdMovement"); _update = Export<UpdateFn>("UpdateUsercmdMovement");
         _cancel = Export<CancelFn>("CancelUsercmdMovement");
