@@ -10,7 +10,7 @@
 
 [下载 1.7.2](https://github.com/bel1ever1314/cs2-career/releases/latest) · [下载 1.6.0 桌面版](https://github.com/bel1ever1314/cs2-career/releases/tag/v1.6.0-hotfix.1) · [更新日志](RELEASE_NOTES.md) · [交流与反馈](https://github.com/bel1ever1314/cs2-career/issues)
 
-**2026-12-01 · 3D 贴纸增强版。** 在俱乐部电脑的饰品市场打开一把武器，可以调整外观、磨损和最多五张贴纸。Windows 版随附人机增强 1.4.10，已更新游戏内选手队标头像交付和 Bot 道具预设。适配基线为 CS2 1.42.0.1（2000950）。
+**2026-12-01 · 3D 标准版。** 默认下载已移除枪械工坊的武器预览和编辑素材。普通饰品市场、换肤、Major 签名和生涯相册仍可使用。人机增强为 1.4.10，包含队标头像和道具预设修复。需要编辑武器外观的玩家可下载[枪械工坊增强版](https://github.com/bel1ever1314/cs2-career/releases/download/v1.7.2/CS2Career-1.7.2-gun-workshop-windows.zip)。
 
 当前版本是 **1.7.2**。这次补上了更完整的饰品市场、消息与赛事竞猜、和俱乐部商量换人，以及清楚的休赛期待办；地图训练也改为日常维持、比赛突破。逐图选择模拟／CS2／RTS、三个年代的开年阵容和自建队标继续保留。原来的桌面版 **1.6.0-hotfix.1** 也保留下载。
 
@@ -105,7 +105,7 @@ The career now has a 3D world to walk around in. You're a chicken with a dorm ro
 
 [Download 1.7.2](https://github.com/bel1ever1314/cs2-career/releases/latest) · [Download the 1.6.0 desktop release](https://github.com/bel1ever1314/cs2-career/releases/tag/v1.6.0-hotfix.1) · [Changelog](RELEASE_NOTES.md) · [Feedback](https://github.com/bel1ever1314/cs2-career/issues)
 
-**2026-12-01 · 3D sticker update.** Open a weapon in the club computer’s inventory to edit its finish, wear and up to five stickers. The Windows download includes Bot Improver 1.4.10, updated in-game team avatar delivery and bot grenade presets. Its compatibility baseline is CS2 1.42.0.1 (2000950).
+**2026-12-01 · Standard 3D edition.** The default download removes the Gun Workshop and its preview assets. The skin market, equipped skins, Major autographs, career album and Bot Improver 1.4.10 remain available. For weapon editing, download the [Gun Workshop edition](https://github.com/bel1ever1314/cs2-career/releases/download/v1.7.2/CS2Career-1.7.2-gun-workshop-windows.zip).
 
 The current version is **1.7.2**, with per-map tactic loading, custom VPK templates, uncapped Rating and match-result fixes. The **1.6.0-hotfix.1** desktop version remains available separately.
 

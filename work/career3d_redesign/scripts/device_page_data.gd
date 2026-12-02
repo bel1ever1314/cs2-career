@@ -9,7 +9,6 @@ static func page_titles(compact: bool) -> Dictionary:
 	var titles := {}
 	var keys: Dictionary = PHONE_PAGES if compact else DESKTOP_PAGES
 	for page in keys: titles[page] = Locale.source(keys[page])
-	titles["skin_editor"] = "外观与贴纸"
 	titles["memories"] = "签名与生涯收藏"
 	return titles
 

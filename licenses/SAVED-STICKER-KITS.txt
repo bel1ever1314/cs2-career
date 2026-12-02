@@ -1,0 +1,3 @@
+The standard edition includes the native sticker IDs and localized names needed to read existing weapon appearances. These fields are taken from ByMykel/CSGO-API (MIT). The source hashes are stored in cs2career/data/saved_sticker_kits.json.gz. See CSGO-API-MIT.txt for its license.
+https://github.com/ByMykel/CSGO-API
+Counter-Strike imagery and names remain the property of their respective rights holders.

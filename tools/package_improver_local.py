@@ -22,8 +22,8 @@ def main():
     parser.add_argument('--assets-package', required=True, type=Path)
     parser.add_argument('--official-runtime', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
-    parser.add_argument('--version', default='1.7.2-stickers-improver1410-20261129')
-    parser.add_argument('--package-name', default='CS2Career-3D-20261129')
+    parser.add_argument('--version', default='1.7.2-standard-20261201.1')
+    parser.add_argument('--package-name', default='CS2Career-1.7.2')
     parser.add_argument('--resume-build', action='store_true', help='Resume this isolated, unlaunched build after staging')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
@@ -43,6 +43,8 @@ def main():
         for area in ('media', 'legal'):
             shutil.copytree(root / area, source / area)
         seal_source_manifest(source, report)
+    elif json.loads((source / 'SOURCE_STAGE_MANIFEST.json').read_text('utf-8-sig'))['version'] != version:
+        raise ValueError('The staged source belongs to a different build')
     print('Freeze updated backend', flush=True)
     backend = build / 'backend/dist/CareerBackend' if args.resume_build else freeze_backend(source, build / 'backend')
     package = output / args.package_name
@@ -55,7 +57,6 @@ def main():
         shutil.copytree(source / area, package / area, dirs_exist_ok=args.resume_build)
     shutil.copy2(root / 'LICENSE', package / 'LICENSE')
     shutil.copy2(root / 'docs/improver1410-update.txt', package / '更新与启动说明.txt')
-    shutil.copy2(root / 'docs/3d-sticker-enhancement.zh-CN.txt', package / '贴纸增强版说明.txt')
     print('Import recovered Godot project', flush=True)
     media = json.loads((base / 'game/data/media.json').read_text('utf-8-sig'))
     if not args.resume_build:
@@ -90,8 +91,8 @@ def main():
     (package / 'source').mkdir(exist_ok=args.resume_build)
     archive(source, package / 'source/CS2Career-3D-source.zip', 'CS2Career-source')
     versions = {component['name']: component['version'] for component in manifest['components']}
-    report = {'version': version, 'source_baseline': '7aa58e281b9d2e933a8a7f5aa2b1d4268a2e8944',
-              'source_version': '1.7.2-stickers-20261108',
+    report = {'version': version, 'source_baseline': '77b8707a5f59330236040c41a49dc9905f71151b',
+              'edition': 'standard', 'gun_workshop': False,
               'bot_improver': versions['CS2 Bot Improver'], 'counterstrikesharp': versions['CounterStrikeSharp'],
               'metamod': versions['Metamod'], 'target_cs2_client': manifest['game_build'],
               'cs2_news_date': manifest.get('cs2_news_baseline', {}).get('date', ''),

@@ -56,7 +56,7 @@ func major(parent:Node) -> void:
 				host._button(box,"返回修改",func():confirming="";host._rebuild(),false)
 			else:host._button(box,"收藏这份签名",func():confirming=str(r.id);host._rebuild(),false)
 func sketch(parent:Node) -> void:
-	UI.label(parent,"亲笔画下自己的标记。这类贴纸用于生涯收藏展示；CS2 游戏内贴纸请在库存外观编辑器选择原生贴纸。",13,UI.MUTED)
+	UI.label(parent,"画下你的标记，选一个底板，就能把它收入生涯收藏。",13,UI.MUTED)
 	var box:=UI.card(parent)
 	var field:=LineEdit.new();UI.line_edit(field);field.text=sketch_name;field.max_length=40;field.text_changed.connect(func(v:String):sketch_name=v);box.add_child(field)
 	var picker:=OptionButton.new();UI.dark_options(picker)

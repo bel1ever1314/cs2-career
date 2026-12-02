@@ -8,7 +8,7 @@ The career now has a 3D world to walk around in. You're a chicken with a dorm ro
 
 [Download 1.7.2](https://github.com/bel1ever1314/cs2-career/releases/latest) · [Download the 1.6.0 desktop release](https://github.com/bel1ever1314/cs2-career/releases/tag/v1.6.0-hotfix.1) · [Changelog](RELEASE_NOTES.md) · [Feedback](https://github.com/bel1ever1314/cs2-career/issues)
 
-**2026-12-01 · 3D sticker update.** Open a weapon in the club computer’s inventory to edit its finish, wear and up to five stickers. The Windows download includes Bot Improver 1.4.10, updated in-game team avatar delivery and bot grenade presets. Its compatibility baseline is CS2 1.42.0.1 (2000950).
+**2026-12-01 · Standard 3D edition.** The default download removes the Gun Workshop and its preview assets. The skin market, equipped skins, Major autographs, career album and Bot Improver 1.4.10 remain available. For weapon editing, download the [Gun Workshop edition](https://github.com/bel1ever1314/cs2-career/releases/download/v1.7.2/CS2Career-1.7.2-gun-workshop-windows.zip).
 
 The current version is **1.7.2**. This refresh expands the skin market, tips and match predictions, adds club discussions about roster changes, and makes break-time tasks clearer. Routine training maintains map familiarity; matches unlock new highs. Per-map simulation / CS2 / RTS choices, opening rosters for three eras and custom club logos remain included. The **1.6.0-hotfix.1** desktop version is still available separately.
 

@@ -348,36 +348,6 @@ def handler_class():
         def do_GET(self):
             self.state.memories_client = True
             path = urlparse(self.path).path
-            if path in ('/api/3d/appearance/import', '/api/3d/appearance/preview', '/api/3d/stickers/image'):
-                if not self._allowed():
-                    self._json({'ok': False, 'msg': '会话已过期。'}, 403)
-                    return
-                query = parse_qs(urlparse(self.path).query)
-                try:
-                    if path.endswith('/preview'):
-                        from cs2career.services.appearance_preview import recipe
-                        result = {'preview': recipe(int(query['def'][0]), int(query['paint'][0]))}
-                    elif path.endswith('/image'):
-                        from cs2career.services.sticker_library import image_path
-                        result = {'image_path': image_path(int(query['def'][0]))}
-                    else:
-                        from copy import deepcopy
-                        from cs2career.services.appearance_editor import _item
-                        from cs2career.services.appearance_import import propose
-                        with self.server.state_lock:
-                            item = deepcopy(_item(self.state, query['id'][0]))
-                        result = {'proposal': propose(item, query['url'][0])}
-                    self._json({'ok': True, **result})
-                except (ValueError, KeyError, OSError) as exc:
-                    self._json({'ok': False, 'msg': str(exc)}, 400)
-                return
-            if path in ('/api/3d/appearance/catalog', '/api/3d/appearance/item',
-                        '/api/3d/stickers/search', '/api/3d/stickers/import', '/api/3d/memories'):
-                try:
-                    return Handler.do_GET(self)
-                except (ValueError, TypeError, OverflowError) as exc:
-                    self._json({'ok': False, 'msg': str(exc)}, 400)
-                    return
             if urlparse(self.path).path == '/api/3d/requests':
                 super().do_GET()
                 return
@@ -390,7 +360,7 @@ def handler_class():
                 from tools.career3d_runtime_updates import check_all_updates
                 self._json({'ok': True, **check_all_updates()})
                 return
-            if urlparse(self.path).path not in ("/api/3d/context", "/api/3d/match", "/api/3d/team", "/api/3d/player", "/api/3d/players", "/api/3d/event", "/api/3d/news", "/api/3d/mail", "/api/3d/ladder/status",
+            if urlparse(self.path).path not in ("/api/3d/context", "/api/3d/memories", "/api/3d/match", "/api/3d/team", "/api/3d/player", "/api/3d/players", "/api/3d/event", "/api/3d/news", "/api/3d/mail", "/api/3d/ladder/status",
                 "/api/3d/custom/catalog", "/api/3d/custom/status", "/api/3d/market", "/api/3d/supplies", "/api/3d/predictions",
                 "/api/3d/match/preflight", "/api/3d/match/status", "/api/3d/settings", "/api/3d/settings/environment", "/api/3d/settings/detect", "/api/3d/settings/updates", "/api/3d/tactics", "/api/3d/ceremony",
                 "/api/3d/environment", "/api/3d/start/options", "/api/3d/start/draw", "/api/3d/saves", "/api/3d/skin-tools", "/api/3d/skin-tools/item", "/api/3d/controls/management", "/api/3d/controls/training",
@@ -402,16 +372,6 @@ def handler_class():
         def _get(self):
             url = urlparse(self.path)
             query = parse_qs(url.query)
-            if url.path in ('/api/3d/appearance/catalog', '/api/3d/appearance/item'):
-                from cs2career.services.appearance_editor import read
-                self._json({'ok': True, **read(self.state, url.path.rsplit('/',1)[1], query)})
-                return
-            if url.path.startswith('/api/3d/stickers/'):
-                from cs2career.services.sticker_library import search, from_link
-                value = from_link((query.get('url') or [''])[0]) if url.path.endswith('/import') else search(
-                    (query.get('q') or [''])[0], int((query.get('page') or ['1'])[0]))
-                self._json({'ok': True, **value})
-                return
             if url.path == '/api/3d/memories':
                 from cs2career.services.career_memories import projection
                 self._json({'ok': True, **projection(self.state)})
@@ -691,11 +651,7 @@ def handler_class():
                     from cs2career.services.predictions import command
                     activity = command(self.state, path.rsplit('/', 1)[1], body)
                     message = activity['reason']
-                elif path == '/api/3d/appearance/save':
-                    from cs2career.services.appearance_editor import save
-                    activity = save(self.state, body)
-                    message = activity['reason']
-                elif path.startswith('/api/3d/memories/'):
+                elif path in ('/api/3d/memories/sign', '/api/3d/memories/sketch', '/api/3d/memories/photo'):
                     from cs2career.services.career_memories import command
                     activity = command(self.state, path.rsplit('/',1)[1], body)
                     message = activity['reason']

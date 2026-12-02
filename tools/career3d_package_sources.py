@@ -71,7 +71,6 @@ PRIVATE_FILENAMES = frozenset({
     ".career3d-start.json", ".service.lock", "ready.json",
 })
 TOOL_FILES = frozenset({
-    "career3d_decode_models.mjs",
     "build_plugins.ps1", "build_skin_art.py", "build_team_avatars.py",
     "expand_skin_market.py", "verify_market_ui.py", "verify_market_package.py",
     "build_team_logo_avatars.gd", "build_career_brand.gd",
@@ -175,9 +174,7 @@ def _walk(root: Path, relative_dir: str, allowed: frozenset[str] | None = None) 
             suffix = path.suffix.casefold()
             if suffix == ".dll":
                 include = rel in DLLS
-            elif rel in {'cs2career/data/appearance_buff.json.gz', 'cs2career/data/appearance_catalog.json.gz', 'cs2career/data/sticker_links.json.gz'}:
-                include = True
-            elif rel.startswith(('cs2career/data/appearance/models/', 'cs2career/data/appearance_models/')) and suffix == '.glb':
+            elif rel == "cs2career/data/saved_sticker_kits.json.gz":
                 include = True
             elif allowed is not None:
                 include = suffix in allowed or path.name in SPECIAL_TEXT_NAMES

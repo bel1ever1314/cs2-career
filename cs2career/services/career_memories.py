@@ -91,22 +91,6 @@ def command(state, action, body):
         entry={'id':uuid4().hex,'name':name,'strokes':strokes(body.get('strokes')),'backing':backing,'date':state.season.date}
         collection.append(entry)
         return {'reason':'自制贴纸已保存到生涯收藏。','sketch':deepcopy(entry)}
-    if action=='attach':
-        from .appearance_editor import _item, fingerprint
-        item=_item(state,body.get('id'))
-        if fingerprint(item)!=body.get('expected_hash'): raise ValueError('库存外观已变化，请重新打开。')
-        choices=body.get('placements')
-        ids={r['id'] for r in store.get('sketches',[])}
-        if not isinstance(choices,list) or len(choices)>5: raise ValueError('最多放置 5 张自制贴纸。')
-        clean=[]
-        for r in choices:
-            if not isinstance(r,dict) or r.get('id') not in ids: raise ValueError('请使用自己的贴纸收藏。')
-            for k,lo,hi in (('x',0,1),('y',0,1),('rotation',-360,360),('scale',.05,.6)):
-                n=r.get(k)
-                if type(n) not in (float,int) or not math.isfinite(n) or not lo<=n<=hi: raise ValueError('贴纸位置、旋转或大小无效。')
-            clean.append({k:r[k] for k in ('id','x','y','rotation','scale')})
-        item['pixel_stickers']=clean
-        return {'reason':'自制贴纸布局已保存，仅用于生涯内展示。原生 CS2 贴纸保持不变。'}
     if action=='photo':
         photos=store.setdefault('photos',[])
         if len(photos)>=30: raise ValueError('相册已保存 30 张照片。')

@@ -2,6 +2,8 @@
 
 ## 1.7.2 · 3D 版
 
+2026-12-01 默认分发包改为 3D 标准版，构建标签 v1.7.2-standard-20261201.1。同一发布页另列枪械工坊增强版。两个版本共用相同的运行组件与队标、道具插件。下方为以往构建记录。
+
 2026-12-01 的默认附件对应构建标签 v1.7.2-improver1410-20261201.1，包含 11 月 29 日晚的 CareerMatch 与 NadeSystem 补丁和 3D 贴纸版。组件版本和提交见 docs/external-runtime-pins.json。Windows 包从干净的 3D 分发包更新，内置与独立下载相同的应用源码。旧附件保留用于回退。
 
 2026-10-25 发布更新：使用已离线核对的 1.4.7 整合运行目录，附带五个生涯补丁、对应应用源码、组件源码与许可。组件来源以 `docs/runtime-sources-147.json` 和 `cs2career/data/cs2_runtime_compat.json` 为准，BotHider 0.6.0 与 BotVision 0.4.0 的二进制另与官方发行包核对一致。旧的组件打包脚本中的历史 SOURCE_PINS 不代表这次发布来源。

@@ -1,0 +1,56 @@
+# Career keepsakes, photos and Major autographs.
+Major 参赛邀请 · 	Major invitation · 
+亲手签署参赛纪念	Sign your Major keepsake
+Major 签名 · 亲笔贴纸 · 照片收藏	Major autographs · Handwritten stickers · Photos
+我的亲笔贴纸	My handwritten sticker
+签名与生涯收藏	Autographs and career keepsakes
+Major 签名	Major autographs
+亲笔贴纸	Handwritten stickers
+照片与记忆	Photos and memories
+正在读取收藏…	Loading keepsakes…
+撤销一笔	Undo stroke
+重做	Redo
+清空重写	Clear drawing
+随队进入 Major 正赛后，亲手签署这一届的纪念贴纸，永久保留当时的队伍和选手身份。仅在生涯内展示。	After qualifying for a Major, sign a keepsake that permanently records your team and player identity. Displayed within your career.
+目前没有待签邀请或收藏。	No invitations or collected autographs yet.
+已永久收藏 · 	Permanently collected · 
+确认后不再重签，请检查上面的亲笔内容。	This signature cannot be replaced after confirmation. Check your handwriting above.
+确认签署并永久收藏	Confirm signature and keep permanently
+返回修改	Edit again
+收藏这份签名	Keep this autograph
+画下你的标记，选一个底板，就能把它收入生涯收藏。	Draw your mark and choose a backing to add it to your career keepsakes.
+透明底板	Transparent backing
+纸白底板	Paper backing
+金色底板	Gold backing
+深色底板	Dark backing
+收入亲笔贴纸收藏	Collect handwritten sticker
+记录眼前的职业生活	Capture your career surroundings
+照片说明	Photo caption
+拍照并收入相册	Take photo and save to album
+生涯记忆	Career memories
+读取收藏失败	Could not load keepsakes
+Major 签名与生涯收藏	Major autographs and keepsakes
+撤销	Undo
+大小	Size
+你已随队进入 Major 正赛，请先到“我的生涯 → Major 签名”亲手签署纪念贴纸。	You qualified for a Major. Open My Career > Major Autographs and sign your keepsake first.
+手写纪念签名与自制贴纸在生涯内展示，保存在本地生涯存档中。	Handwritten autographs and custom stickers are displayed in your career and stored in the local save.
+没有这个纪念收藏操作。	Unknown keepsake operation.
+请亲手写下签名，最多 120 笔。	Write your signature by hand, using up to 120 strokes.
+请完整签署后保存，笔画总点数上限为 12000。	Complete your signature before saving. Up to 12000 stroke points are allowed.
+亲笔签名已永久收入生涯收藏。现在可以继续推进。	Autograph permanently collected. You can continue your career now.
+自制贴纸已保存到生涯收藏。	Custom sticker saved to your career collection.
+照片已收入相册，并随生涯存档保存。	Photo added to the album and saved with your career.
+笔画数据无效。	Invalid stroke data.
+没有这份 Major 参赛邀请。	No matching Major invitation.
+这份纪念签名已收藏，不能重新签署。	This autograph is already collected and cannot be signed again.
+自制贴纸最多保存 50 张。	You can collect up to 50 custom stickers.
+请输入贴纸名称。	Enter a sticker name.
+请输入 1 至 40 字的名称。	Enter a name of 1 to 40 characters.
+请选择现有底板。	Select an available backing.
+相册已保存 30 张照片。	The album already contains 30 photos.
+照片格式或大小无效。	Invalid photo format or size.
+请使用游戏内相机拍照。	Use the in-game camera to take a photo.
+照片分辨率过大。	Photo resolution is too large.
+照片说明最多 100 字。	Photo captions can contain up to 100 characters.
+笔画坐标无效。	Invalid stroke coordinates.
+照片编码无效。	Invalid photo encoding.

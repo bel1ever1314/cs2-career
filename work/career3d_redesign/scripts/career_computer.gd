@@ -22,7 +22,6 @@ const MatchReport = preload("res://scripts/career_match_report.gd")
 const EventFlow = preload("res://scripts/career_event_flow.gd")
 const CaseRoom = preload("res://scripts/computer_case.gd")
 const SkinBundles = preload("res://scripts/computer_skin_bundles.gd")
-const SkinEditor = preload("res://scripts/computer_skin_editor.gd")
 const Memories = preload("res://scripts/career_memories.gd")
 var native_market := preload("res://scripts/computer_market.gd").new()
 var predictions := preload("res://scripts/computer_predictions.gd").new()
@@ -109,7 +108,6 @@ var custom_room = CustomRoom.new()
 var rts_room = RTSRoom.new()
 var case_room = CaseRoom.new()
 var skin_bundles = SkinBundles.new()
-var skin_editor = SkinEditor.new()
 var memories = Memories.new()
 ## Optional local RTS renderer supplied by its module; no career write fallback.
 var rts_render: Callable
@@ -119,7 +117,6 @@ func _ready() -> void:
 	CareerBridge.changed.connect(predictions.observe)
 	Locale.changed.connect(_language_changed)
 	business.attach(self)
-	skin_editor.attach(self)
 	memories.attach(self)
 	news.attach(self)
 	match_center.attach(self)
@@ -339,7 +336,6 @@ func _fetch_start_options() -> void:
 	career_start.fetch()
 
 func reset_career_views() -> void:
-	skin_editor.reset()
 	memories.reset()
 	match_center.pace.flow.reset()
 	_clear_action_feedback()
@@ -557,7 +553,7 @@ func _context_changed() -> void:
 		return
 	if active_page == "settings" and device_settings.dirty:
 		return
-	if active_page in ["start", "appearance", "tactics", "management", "assistance", "training", "saves", "skin_editor", "memories"]:
+	if active_page in ["start", "appearance", "tactics", "management", "assistance", "training", "saves", "memories"]:
 		return
 	var focused := get_viewport().gui_get_focus_owner()
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or focused is LineEdit or focused is TextEdit:
@@ -609,7 +605,6 @@ func _rebuild() -> void:
 			"start": career_start.render(content)
 			"saves": save_manager.render(content)
 			"appearance": appearance.render(self, content)
-			"skin_editor": skin_editor.render(content)
 			"memories": memories.render(content)
 			"management", "training", "assistance", "rankings", "workshop": controls.render(active_page)
 			"ladder": _ladder()
@@ -1077,7 +1072,6 @@ func _market() -> void:
 		_quiet_row(info, Locale.source("device.wear"), str(item.get("wear_name", item.get("wear", "—"))))
 		_label(info, Fmt.money(item.get("spot", item.get("buy", 0))), 25)
 		if owned:
-			_button(info, Locale.source("device.edit_stickers"), skin_editor.open.bind(str(item.get("id", "")), str(item.get("art_path", ""))), false)
 			for side in item.get("sides", []):
 				var equipped: Dictionary = shop.get("equipped_" + str(side), {})
 				var active: bool = str(equipped.get(str(item.get("slot", "")), "")) == str(item.get("id", ""))
@@ -1758,7 +1752,6 @@ func _finished(path: String, result: Dictionary) -> void:
 	if custom_room.received(path, result): return
 	if career_start.finished(path, result): return
 	if appearance.finished(path, result): return
-	if skin_editor.finished(path, result): return
 	if memories.finished(path, result): return
 	if controls.received(path, result): return
 	if match_center.finished(path, result):
